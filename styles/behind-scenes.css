@@ -1,83 +1,105 @@
 /* =========================================================
-   Smith Visuals — Behind the Scenes Section
-   Figma node 76:189 · Portrait-Vorstellung des Fotografen
-   "Tobiasz Smith" auf hellem Kontrast-Panel (Design/Light).
-   Mobile-first: Text + Bild gestapelt, ab 880px zweispaltig.
+   Smith Visuals — Über mich Section (Toby Smith, Kapitel 03)
    ========================================================= */
 
 .behind-scenes {
-  /* -Tobiasz Smith ist exakt halb so groß wie die Headline (128px -> 64px);
-     Werte aus --fs-display-xl abgeleitet statt neu erfunden. */
-  --bs-fs-author: clamp(1.375rem, 0.75rem + 3vw, 4rem);
-  /* Bild-Seitenverhältnis aus Figma-Frame 665 x 975.587 */
-  --bs-media-ratio: 665 / 976;
-  /* Höhe des unteren Verlaufs relativ zur Bildhöhe (Figma: 235px von 975.587px) */
-  --bs-fade-height: 24%;
+  --bs-media-ratio: 665 / 780;
+  --bs-fade-height: 20%;
 
   background: var(--c-light);
   color: var(--c-text-dark);
   padding-block: var(--space-8);
 }
 
-.behind-scenes__inner {
+.behind-scenes__container {
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: var(--space-7);
 }
 
-@media (min-width: 880px) {
-  .behind-scenes__inner {
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
+.behind-scenes__top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+@media (min-width: 62rem) {
+  .behind-scenes__top {
+    grid-template-columns: 1.25fr 0.9fr;
+    gap: var(--space-8);
   }
 }
 
-/* ---------- Text ---------- */
-.behind-scenes__text {
-  max-width: 34rem;
-  text-align: center;
+.behind-scenes__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.behind-scenes__eyebrow {
+  color: var(--c-accent);
 }
 
 .behind-scenes__heading {
-  margin: 0;
   font-family: var(--font-display);
-  font-size: var(--fs-display-xl);
+  font-size: clamp(3rem, 2rem + 4.5vw, 6rem);
   line-height: var(--lh-tight);
   letter-spacing: var(--ls-display);
   text-transform: uppercase;
-  color: var(--c-accent);
-}
-
-.behind-scenes__accent {
-  color: var(--c-accent);
-}
-
-.behind-scenes__dark {
   color: var(--c-text-dark);
 }
 
-.behind-scenes__author {
-  margin: var(--space-2) 0 0;
-  font-family: var(--font-display);
-  font-size: var(--bs-fs-author);
-  line-height: var(--lh-tight);
-  letter-spacing: var(--ls-display);
+.behind-scenes__subline {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--fs-h3);
+  color: var(--c-accent);
+  margin-top: calc(var(--space-2) * -1);
+}
+
+.behind-scenes__lead {
+  font-size: clamp(1.05rem, 1rem + 0.35vw, 1.25rem);
+  font-weight: 600;
+  line-height: var(--lh-body);
+  color: var(--c-text-dark);
+}
+
+.behind-scenes__prose {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   color: var(--c-text-dim-on-light);
+}
+
+.behind-scenes__prose--desktop {
+  display: none;
+}
+
+.behind-scenes__prose--mobile {
+  display: flex;
+}
+
+@media (min-width: 48rem) {
+  .behind-scenes__prose--desktop {
+    display: flex;
+  }
+  .behind-scenes__prose--mobile {
+    display: none;
+  }
 }
 
 /* ---------- Media ---------- */
 .behind-scenes__media {
   position: relative;
   width: 100%;
-  max-width: 28rem;
-}
-
-@media (min-width: 880px) {
-  .behind-scenes__media {
-    max-width: 665px;
-  }
+  max-width: 32rem;
+  margin-inline: auto;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
 }
 
 .behind-scenes__photo {
@@ -88,17 +110,132 @@
   object-position: top center;
 }
 
-/* Weicher Verlauf am unteren Bildrand, blendet in den hellen Section-BG über
-   (Figma: media-stack-spacer). */
-.behind-scenes__media::after {
-  content: "";
+/* ---------- 4 Kennzahlen-Karten ---------- */
+.behind-scenes__stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+}
+
+@media (min-width: 56rem) {
+  .behind-scenes__stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.behind-scenes__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: var(--space-5) var(--space-4);
+  background: var(--c-white);
+  border: 1px solid var(--c-border-light);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.behind-scenes__stat-num {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.8rem + 2vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: var(--ls-display);
+  text-transform: uppercase;
+  color: var(--c-accent);
+}
+
+.behind-scenes__stat-label {
+  font-weight: 700;
+  font-size: var(--fs-body-sm);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--c-text-dark);
+}
+
+/* ---------- Checkliste & Abschluss-Box ---------- */
+.behind-scenes__bottom {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 56rem) {
+  .behind-scenes__bottom {
+    grid-template-columns: 1.25fr 0.85fr;
+  }
+}
+
+.behind-scenes__trust {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-card-pad);
+  background: var(--c-white);
+  border: 1px solid var(--c-border-light);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.behind-scenes__trust-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  letter-spacing: var(--ls-display);
+  text-transform: uppercase;
+  color: var(--c-text-dark);
+}
+
+.behind-scenes__trust-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.behind-scenes__trust-list li {
+  position: relative;
+  padding-left: 1.75rem;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-text-dark);
+}
+
+.behind-scenes__trust-list li::before {
+  content: "✓";
   position: absolute;
-  inset: auto 0 0 0;
-  height: var(--bs-fade-height);
-  background: linear-gradient(
-    to bottom,
-    rgba(245, 245, 245, 0) 0%,
-    var(--c-light) 65%
-  );
-  pointer-events: none;
+  left: 0;
+  top: 0;
+  color: var(--c-accent);
+  font-weight: 700;
+}
+
+.behind-scenes__cta-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-card-pad);
+  background: var(--c-bg);
+  color: var(--c-text);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.behind-scenes__cta-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.6rem + 1.5vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: var(--ls-display);
+  text-transform: uppercase;
+  color: var(--c-white);
+}
+
+.behind-scenes__cta-text {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-text-dim);
 }

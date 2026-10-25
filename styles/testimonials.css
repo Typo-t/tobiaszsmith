@@ -1,20 +1,12 @@
 /* =========================================================
    Smith Visuals — Testimonials Section
-   Figma node 76:278 · Überschrift „TESTIMONIALS" + 6 Review-Cards
-   in auto-scrollendem Marquee (js/testimonials-toggle.js treibt
-   scrollLeft per requestAnimationFrame). Interaktion pausiert den
-   Lauf: kurzes Antippen/Ziehen haelt fuer 2s an und laeuft danach
-   weiter, Halten (pointerdown gehalten) pausiert dauerhaft und
-   erlaubt manuelles Ziehen, bis losgelassen wird.
+   Jedes Zitat erscheint genau einmal (kein Duplikat-Track mehr).
    ========================================================= */
 
 .testimonials {
-  /* Feinwerte aus Figma, die nicht Teil des globalen Token-Sets sind --
-     Zitat-Glyphe und Card-Padding gegenueber Figma-Vorlage verkleinert,
-     damit die Cards weniger wuchtig wirken. */
-  --testimonials-quote-size: clamp(2.25rem, 1.8rem + 1.6vw, 3.5rem); /* 36px → 56px */
-  --testimonials-name-ls: 0.03em; /* ~0.46px bei 16px Fließtext */
-  --testimonials-gap: clamp(1.5rem, 4vw, 3rem);
+  --testimonials-quote-size: clamp(2.25rem, 1.8rem + 1.6vw, 3.5rem);
+  --testimonials-name-ls: 0.03em;
+  --testimonials-gap: var(--space-5);
 
   background: var(--c-light);
   padding-block: var(--space-8);
@@ -40,35 +32,28 @@
 }
 
 .testimonials__marquee {
-  display: flex;
   width: 100%;
-  overflow-x: hidden;
-  cursor: grab;
-  mask-image: linear-gradient(
-    90deg,
-    transparent 0,
-    #000 clamp(1.5rem, 6vw, 5rem),
-    #000 calc(100% - clamp(1.5rem, 6vw, 5rem)),
-    transparent 100%
-  );
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent 0,
-    #000 clamp(1.5rem, 6vw, 5rem),
-    #000 calc(100% - clamp(1.5rem, 6vw, 5rem)),
-    transparent 100%
-  );
-}
-
-.testimonials__marquee.is-dragging {
-  cursor: grabbing;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: var(--space-3);
+  scrollbar-width: thin;
 }
 
 .testimonials__track {
-  display: flex;
-  align-items: stretch;
-  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(20rem, 1fr));
   gap: var(--testimonials-gap);
+  width: 100%;
+}
+
+@media (min-width: 68rem) {
+  .testimonials__marquee {
+    overflow-x: visible;
+  }
+  .testimonials__track {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 /* ---------- Card ---------- */
@@ -77,13 +62,12 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-4);
-  flex: 0 0 auto;
-  width: min(85vw, 26rem);
+  scroll-snap-align: start;
   padding: var(--space-card-pad);
   background: var(--c-white);
   border: 1px solid var(--c-border-light);
   border-radius: var(--radius-sm);
-  user-select: none;
+  box-shadow: var(--shadow-card);
 }
 
 .testimonials__header {
@@ -115,15 +99,14 @@
 
 .testimonials__text {
   width: 100%;
+  flex: 1;
   font-family: var(--font-body);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   color: var(--c-text-dark);
-  /* Lange Zitate auf eine vernuenftige Laenge kappen -- "Mehr lesen"
-     (js/testimonials-toggle.js) blendet den Rest bei Bedarf ein. */
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
+  -webkit-line-clamp: 5;
   overflow: hidden;
 }
 
@@ -181,14 +164,4 @@
   font-size: var(--fs-body);
   letter-spacing: var(--testimonials-name-ls);
   color: var(--c-text-dark);
-}
-
-/* Kein Auto-Scroll bei reduzierter Bewegung -- js/testimonials-toggle.js
-   prueft dasselbe matchMedia und startet den rAF-Loop dann gar nicht erst.
-   Das Duplikat (aria-hidden) fuer den nahtlosen Loop wird dann nicht
-   gebraucht und ausgeblendet; manuelles Ziehen bleibt moeglich. */
-@media (prefers-reduced-motion: reduce) {
-  .testimonials__track[aria-hidden="true"] {
-    display: none;
-  }
 }

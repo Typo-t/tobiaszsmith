@@ -2,64 +2,89 @@
 // Kein Backend angebunden: Submit wird abgefangen, HTML5-Validierung
 // bleibt (via reportValidity) aktiv. Statt eines echten Versands oeffnet
 // der Submit einen mailto:-Link an info@smithvisuals.de mit allen
-// Formularangaben in Betreff/Body vorausgefuellt -- das oeffnet die
-// Mail-App des Nutzers (Desktop-Mailclient oder Mobile-"Mail"-App).
+// Formularangaben in Betreff/Body vorausgefuellt.
 
 (function () {
-  const form = document.querySelector('[data-form="kontakt"]');
-  if (!form) return;
+  var forms = document.querySelectorAll('[data-form="kontakt"]');
+  if (!forms.length) return;
 
-  const feedback = form.querySelector('.kontakt__feedback');
-  const submitBtn = form.querySelector('.kontakt__submit');
-  const CONTACT_EMAIL = 'info@smithvisuals.de';
+  var CONTACT_EMAIL = 'info@smithvisuals.de';
 
-  function showFeedback(state, message) {
-    if (!feedback) return;
-    feedback.textContent = message;
-    feedback.dataset.state = state;
-    feedback.hidden = false;
+  // Vorauswahl ueber Query-Parameter (?anfrage=Event) oder Buttons mit data-select-inquiry
+  var params = new URLSearchParams(window.location.search);
+  var urlInquiry = params.get('anfrage');
+  if (urlInquiry) {
+    document.querySelectorAll('#kontakt-inquiry').forEach(function (sel) {
+      sel.value = urlInquiry;
+    });
   }
 
-  form.addEventListener('submit', function (event) {
-    event.preventDefault();
+  document.addEventListener('click', function (e) {
+    var trigger = e.target.closest('[data-select-inquiry]');
+    if (!trigger) return;
+    var inquiryVal = trigger.getAttribute('data-select-inquiry');
+    var paketLabel = trigger.getAttribute('data-paket-label');
+    var sel = document.querySelector('#kontakt-inquiry');
+    if (sel && inquiryVal) {
+      sel.value = inquiryVal;
+    }
+    var msg = document.querySelector('#kontakt-message');
+    if (msg && paketLabel && !msg.value.trim()) {
+      msg.value = 'Ich interessiere mich für das Paket „' + paketLabel + '“.';
+    }
+  });
 
-    // form hat novalidate, daher hier manuell pruefen — reportValidity()
-    // nutzt weiterhin die native HTML5-Validierung (required, type=email, ...)
-    // inkl. der gewohnten Browser-Sprechblasen.
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      showFeedback('error', 'Bitte fülle alle Pflichtfelder (*) korrekt aus.');
-      return;
+  forms.forEach(function (form) {
+    var feedback = form.querySelector('.kontakt__feedback');
+    var submitBtn = form.querySelector('.kontakt__submit');
+
+    function showFeedback(state, message) {
+      if (!feedback) return;
+      feedback.textContent = message;
+      feedback.dataset.state = state;
+      feedback.hidden = false;
     }
 
-    const name = form.querySelector('#kontakt-name')?.value || '';
-    const phone = form.querySelector('#kontakt-phone')?.value || '';
-    const email = form.querySelector('#kontakt-email')?.value || '';
-    const subject = form.querySelector('#kontakt-subject')?.value || '';
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
 
-    const mailSubject = 'Anfrage über die Website: ' + subject;
-    const mailBody =
-      'Name: ' + name + '\n' +
-      'Telefon: ' + phone + '\n' +
-      'E-Mail: ' + email + '\n' +
-      'Betreff: ' + subject + '\n';
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        showFeedback('error', 'Bitte füllen Sie alle Pflichtfelder (*) korrekt aus.');
+        return;
+      }
 
-    const mailtoUrl =
-      'mailto:' + CONTACT_EMAIL +
-      '?subject=' + encodeURIComponent(mailSubject) +
-      '&body=' + encodeURIComponent(mailBody);
+      var name = form.querySelector('#kontakt-name')?.value || '';
+      var email = form.querySelector('#kontakt-email')?.value || '';
+      var phone = form.querySelector('#kontakt-phone')?.value || '';
+      var inquiry = form.querySelector('#kontakt-inquiry')?.value || 'Allgemeine Anfrage';
+      var message = form.querySelector('#kontakt-message')?.value || '';
 
-    window.location.href = mailtoUrl;
+      var mailSubject = 'Anfrage über die Website: ' + inquiry + ' (' + name + ')';
+      var mailBody =
+        'Name: ' + name + '\n' +
+        'E-Mail: ' + email + '\n' +
+        (phone ? 'Telefon: ' + phone + '\n' : '') +
+        'Art der Anfrage: ' + inquiry + '\n' +
+        (message ? '\nNachricht:\n' + message + '\n' : '');
 
-    showFeedback('success', 'Deine Mail-App öffnet sich gleich mit allen Angaben, einfach abschicken.');
+      var mailtoUrl =
+        'mailto:' + CONTACT_EMAIL +
+        '?subject=' + encodeURIComponent(mailSubject) +
+        '&body=' + encodeURIComponent(mailBody);
 
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      window.setTimeout(function () {
-        submitBtn.disabled = false;
-      }, 1500);
-    }
+      window.location.href = mailtoUrl;
 
-    form.reset();
+      showFeedback('success', 'Ihre Mail-App öffnet sich gleich mit allen Angaben, einfach abschicken.');
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        window.setTimeout(function () {
+          submitBtn.disabled = false;
+        }, 1500);
+      }
+
+      form.reset();
+    });
   });
 })();

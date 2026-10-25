@@ -1,0 +1,165 @@
+/* =========================================================
+   Smith Visuals — Für wen ich filme (Section 3)
+   2 große Karten oben + 3 kleinere Karten darunter
+   ========================================================= */
+
+.zielgruppen {
+  background: var(--c-bg);
+  padding-block: var(--space-8);
+}
+
+.zielgruppen__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+.zielgruppen__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+.zielgruppen__title {
+  color: var(--c-text);
+}
+
+.zielgruppen__lead {
+  color: var(--c-text-dim);
+  font-size: var(--fs-body-lg);
+}
+
+.zielgruppen__grid-primary {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 56rem) {
+  .zielgruppen__grid-primary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.zielgruppen__grid-secondary {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+@media (min-width: 56rem) {
+  .zielgruppen__grid-secondary {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.zg-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--c-bg-elevated);
+  border: 1px solid var(--c-border-hair);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: transform var(--dur-fast) var(--ease-soft), border-color var(--dur-fast) var(--ease-soft);
+}
+
+@media (hover: hover) {
+  .zg-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--c-accent);
+  }
+}
+
+.zg-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--c-bg);
+}
+
+.zg-card__media img,
+.zg-card__media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.zg-card__badge {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-xs);
+  background: var(--c-accent);
+  color: var(--c-white);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--fs-label-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.zg-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-card-pad);
+  flex: 1;
+}
+
+.zg-card__tag {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--fs-label-sm);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--c-accent-on-dark);
+}
+
+.zg-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
+  letter-spacing: var(--ls-display);
+  text-transform: uppercase;
+  color: var(--c-text);
+  line-height: var(--lh-tight);
+}
+
+.zg-card__text {
+  font-size: var(--fs-body);
+  color: var(--c-text);
+  line-height: var(--lh-body);
+}
+
+.zg-card__refs {
+  font-size: var(--fs-body-sm);
+  color: var(--c-text-dim);
+  line-height: var(--lh-body);
+  margin-top: auto;
+}
+
+.zg-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+  font-weight: 700;
+  font-size: var(--fs-body-sm);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--c-accent-on-dark);
+  transition: color var(--dur-fast) var(--ease-soft), gap var(--dur-fast) var(--ease-soft);
+}
+
+.zg-card__link:hover,
+.zg-card__link:focus-visible {
+  color: var(--c-accent-on-dark-hover);
+  gap: var(--space-2);
+}

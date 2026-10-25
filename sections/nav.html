@@ -12,15 +12,16 @@
           </clipPath>
         </defs>
       </svg>
-      <h1 class="logo-text"><span class="logo-text-accent">Smith</span> Visuals</h1>
+      <span class="logo-text"><span class="logo-text-accent">Smith</span> Visuals</span>
     </a>
 
     <nav class="nav__links" aria-label="Hauptnavigation">
       <ul class="nav__list">
-        <li><a href="#hero" class="nav__link is-active" aria-current="page">Home</a></li>
-        <li><a href="#clients" class="nav__link">Kunden</a></li>
-        <li><a href="#portfolio" class="nav__link">Portfolio</a></li>
         <li><a href="#services" class="nav__link">Leistungen</a></li>
+        <li><a href="#portfolio" class="nav__link">Projekte</a></li>
+        <li><a href="events/" class="nav__link">Events &amp; Unternehmen</a></li>
+        <li><a href="#ueber-mich" class="nav__link">Über mich</a></li>
+        <li><a href="#faq" class="nav__link">FAQ</a></li>
         <li><a href="#kontakt" class="nav__link">Kontakt</a></li>
       </ul>
       <a class="nav__social" href="https://www.instagram.com/tobysmithvisuals/" aria-label="Smith Visuals auf Instagram" target="_blank" rel="noopener noreferrer">
@@ -30,6 +31,7 @@
           <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
         </svg>
       </a>
+      <a href="#kontakt" class="btn btn--primary nav__cta">Erstgespräch</a>
     </nav>
 
     <button type="button" class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-mobile" aria-label="Menü öffnen">
@@ -40,22 +42,19 @@
   </div>
 </header>
 
-<!-- Mobile-Menü als Geschwister von <header> (nicht darin verschachtelt!): .nav trägt
-     backdrop-filter, das für position:fixed-Nachfahren einen eigenen Containing Block
-     aufspannt — verschachtelt würde das Menü auf die Nav-Bar-Höhe zusammenschrumpfen
-     statt den vollen Viewport abzudecken. Per Default per `inert` aus der Tab-Reihenfolge
-     genommen, JS hebt das beim Öffnen auf. -->
 <div class="nav__mobile" id="nav-mobile" data-state="closed" inert>
   <button type="button" class="nav__scrim" id="nav-scrim" aria-label="Menü schließen" tabindex="-1"></button>
 
   <div class="nav__drawer" role="dialog" aria-label="Mobile Navigation">
     <ul class="nav__drawer-list">
-      <li><a href="#hero" class="nav__drawer-link is-active" aria-current="page">Home</a></li>
-      <li><a href="#clients" class="nav__drawer-link">Kunden</a></li>
-      <li><a href="#portfolio" class="nav__drawer-link">Portfolio</a></li>
       <li><a href="#services" class="nav__drawer-link">Leistungen</a></li>
+      <li><a href="#portfolio" class="nav__drawer-link">Projekte</a></li>
+      <li><a href="events/" class="nav__drawer-link">Events &amp; Unternehmen</a></li>
+      <li><a href="#ueber-mich" class="nav__drawer-link">Über mich</a></li>
+      <li><a href="#faq" class="nav__drawer-link">FAQ</a></li>
       <li><a href="#kontakt" class="nav__drawer-link">Kontakt</a></li>
     </ul>
+    <a href="#kontakt" class="btn btn--primary nav__drawer-cta">Erstgespräch</a>
     <a class="nav__drawer-social" href="https://www.instagram.com/tobysmithvisuals/" aria-label="Smith Visuals auf Instagram" target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
         <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>

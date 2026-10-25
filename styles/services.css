@@ -137,3 +137,57 @@
   background: var(--c-bg);
   color: var(--c-white);
 }
+
+.services__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.services__eyebrow {
+  color: var(--c-accent);
+}
+
+.services__card-text {
+  flex: 1;
+}
+
+.services__inline-link {
+  color: var(--c-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.services__addon {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-4) var(--space-5);
+  background: var(--c-light);
+  border: 1px solid var(--c-border-light);
+  border-left: 4px solid var(--c-accent);
+  border-radius: var(--services-radius);
+  color: var(--c-text-dark);
+}
+
+.services__addon-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--services-radius);
+  background: var(--c-accent);
+  color: var(--c-white);
+}
+
+.services__addon-text {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-text-dark);
+}

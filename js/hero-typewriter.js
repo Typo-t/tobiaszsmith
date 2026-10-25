@@ -1,27 +1,25 @@
 // Smith Visuals — Hero-Hintergrundtext: zwei unabhaengige, statische
 // Ecken (oben rechts / unten links) tippen jeweils ihre eigene Phrasen-
-// Liste ein -- unterschiedliche Kaufanlaesse fuer unterschiedliche ICPs,
-// nicht dieselbe Liste doppelt.
+// Liste ein -- abgestimmt auf die zwei Schwerpunkte Bildung & Events.
 
 (function () {
-  var targetA = document.getElementById('hero-bg-type-a'); // oben rechts
-  var targetB = document.getElementById('hero-bg-type-b'); // unten links
+  var targetA = document.getElementById('hero-bg-type-a'); // oben rechts: Bildung & Akademien
+  var targetB = document.getElementById('hero-bg-type-b'); // unten links: Events & Unternehmen
   if (!targetA || !targetB) return;
 
-  // Oben rechts: eher private/einmalige Anlaesse.
   var phrasesA = [
-    'Feier braucht Erinnerungen.',
-    'Marke braucht neuen Auftritt.',
-    'Kampagne startet nächsten Monat.',
-    'Messe steht vor der Tür.',
-    'Investoren brauchen ein starkes Video.'
+    'Imagefilme für Schulen & Akademien.',
+    'Mehr Bewerber für Ihre Ausbildung.',
+    'Tag der offenen Tür steht bevor.',
+    'Talking-Head-Videos & Testimonials.',
+    'Flugschulen & Berufskollegs in NRW.'
   ];
 
-  // Unten links: eher gewerbliche/laufende Anlaesse.
   var phrasesB = [
-    'Produktlaunch nächste Woche.',
-    'Brauche laufend Social-Content.',
-    'Neue Website braucht Bilder.'
+    'Aftermovies für Events & Messen.',
+    '28 Kurzvideos aus 4 Stunden Dreh.',
+    'Teaser schon am nächsten Tag.',
+    'Dreh mit Live-Regiemonitor.'
   ];
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -67,8 +65,6 @@
     type();
   }
 
-  // Leichter Versatz beim Start, damit beide Ecken nicht synchron im
-  // Gleichschritt tippen/loeschen, sondern unabhaengig wirken.
   runLoop(targetA, phrasesA);
   setTimeout(function () { runLoop(targetB, phrasesB); }, 900);
 })();

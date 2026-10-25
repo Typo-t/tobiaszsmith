@@ -224,3 +224,14 @@
   .nav__toggle { display: none; }
   .nav__mobile { display: none !important; }
 }
+
+.nav__cta {
+  padding: 0.55rem 1rem;
+  font-size: var(--fs-body-sm);
+  border-radius: var(--radius-xs);
+}
+
+.nav__drawer-cta {
+  width: 100%;
+  border-radius: var(--radius-xs);
+}

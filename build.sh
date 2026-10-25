@@ -15,49 +15,173 @@ cat > _head.html <<HEADEOF
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Smith Visuals — Cineastische Videos und hochwertige Fotos für Unternehmen, Marken und Kreative." />
+  <meta name="description" content="Imagefilme, Testimonials und Event-Videos für Bildungseinrichtungen, Akademien, Unternehmen und Veranstalter in Köln, Bonn und NRW. Einfach, schnell, aus einer Hand." />
   <link rel="canonical" href="https://smithvisuals.de/" />
   <meta name="theme-color" content="#0a0a0c" />
-  <title>Smith Visuals — Cinematic Visuals for Modern Brands</title>
+  <title>Smith Visuals | Imagefilme für Bildung und Event-Videos in Köln &amp; Bonn</title>
   <link rel="icon" type="image/svg+xml" href="assets/Favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
   <link rel="apple-touch-icon" href="assets/favicon-512.png" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Smith Visuals" />
-  <meta property="og:title" content="Smith Visuals — Cinematic Visuals for Modern Brands" />
-  <meta property="og:description" content="Cineastische Videos und hochwertige Fotos für Unternehmen, Marken und Kreative." />
+  <meta property="og:title" content="Smith Visuals | Imagefilme für Bildung. Aftermovies für Events." />
+  <meta property="og:description" content="Imagefilme, Testimonials und Event-Videos für Bildungseinrichtungen, Akademien, Unternehmen und Veranstalter in Köln, Bonn und NRW. Einfach, schnell, aus einer Hand." />
   <meta property="og:url" content="https://smithvisuals.de/" />
   <meta property="og:image" content="https://smithvisuals.de/assets/portfolio/og-image.jpg" />
   <meta property="og:locale" content="de_DE" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Smith Visuals — Cinematic Visuals for Modern Brands" />
-  <meta name="twitter:description" content="Cineastische Videos und hochwertige Fotos für Unternehmen, Marken und Kreative." />
+  <meta name="twitter:title" content="Smith Visuals | Imagefilme für Bildung. Aftermovies für Events." />
+  <meta name="twitter:description" content="Imagefilme, Testimonials und Event-Videos für Bildungseinrichtungen, Akademien, Unternehmen und Veranstalter in Köln, Bonn und NRW. Einfach, schnell, aus einer Hand." />
   <meta name="twitter:image" content="https://smithvisuals.de/assets/portfolio/og-image.jpg" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Smith Visuals",
-    "founder": {
-      "@type": "Person",
-      "name": "Tobiasz Smith"
-    },
-    "email": "info@smithvisuals.de",
-    "telephone": "+4917670067578",
-    "url": "https://smithvisuals.de/",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "An der Alten Beienburg 16",
-      "postalCode": "51503",
-      "addressLocality": "Rösrath",
-      "addressCountry": "DE"
-    },
-    "sameAs": [
-      "https://www.instagram.com/tobysmithvisuals/",
-      "https://www.linkedin.com/in/tobiasz-smith-8109a9253/"
+    "@graph": [
+      {
+        "@type": "LocalBusiness",
+        "name": "Smith Visuals",
+        "description": "Imagefilme, Testimonials, Talking-Head-Videos und Event-Videos für Bildungseinrichtungen, Akademien, Unternehmen und Veranstalter in Köln, Bonn und NRW.",
+        "founder": {
+          "@type": "Person",
+          "name": "Tobiasz Smith",
+          "alternateName": "Toby Smith"
+        },
+        "email": "info@smithvisuals.de",
+        "telephone": "+4917670067578",
+        "url": "https://smithvisuals.de/",
+        "areaServed": ["Köln", "Bonn", "Nordrhein-Westfalen", "Deutschland"],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "An der Alten Beienburg 16",
+          "postalCode": "51503",
+          "addressLocality": "Rösrath",
+          "addressCountry": "DE"
+        },
+        "sameAs": [
+          "https://www.instagram.com/tobysmithvisuals/",
+          "https://www.linkedin.com/in/tobiasz-smith-8109a9253/"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Wie läuft eine Zusammenarbeit ab?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In sechs Schritten: Erstgespräch, Konzept und Skript, Dreh mit Live-Regiemonitor, Schnitt und Sounddesign, Feedback und Übergabe. Sie haben die ganze Zeit einen festen Ansprechpartner."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Wie schnell erhalte ich meine Videos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In der Regel innerhalb von 1 bis 2 Wochen nach dem Dreh. Express-Lieferung innerhalb von 48 Stunden ist auf Anfrage möglich."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Wie schnell bekomme ich mein Aftermovie?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In der Regel innerhalb von 1 bis 2 Wochen. Ein kurzer Teaser für Social Media ist auf Wunsch schon am nächsten Tag fertig."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Was kostet ein Imagefilm?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Jedes Projekt wird individuell auf Ihre Ziele abgestimmt. Nach dem kostenlosen Erstgespräch erhalten Sie innerhalb von 24 Stunden ein transparentes Angebot."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Wer schreibt das Skript?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Konzept, Skript und Regie sind in jedem Projekt enthalten. Sie bringen Ihr Wissen ein, ich mache daraus eine Geschichte, die wirkt."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Was, wenn mein Team vor der Kamera unsicher ist?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Das ist völlig normal. Ich führe Ihr Team mit klaren Anweisungen entspannt durch den Dreh. Die meisten fühlen sich nach wenigen Minuten wohl, und genau diese Natürlichkeit sieht man später im Video."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Wie viele Videos entstehen an einem Drehtag?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mit Batch-Produktion sehr viele: Für Carlution sind 28 Kurzvideos aus 4 Stunden Dreh entstanden, für ein Berufskolleg acht Imagefilme an einem Tag."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Kann ich beim Dreh live zusehen?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ja. Sie erhalten einen eigenen Regiemonitor und sehen live, was gedreht wird, aus bis zu 400 Metern Entfernung. So entscheiden Sie direkt am Set mit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Übernehmen Sie auch das Posting?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ja. Auf Wunsch übernehme ich Captions, Hashtags, Posting und Stories für Instagram, TikTok und LinkedIn."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Filmen Sie auch Events?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ja, Events sind einer meiner zwei Schwerpunkte. Aftermovies, Interviews vor Ort sowie Vorträge und Panel-Talks in voller Länge, zum Beispiel für ESN & More Nutrition, Carlution x RTL und den eBus Summit. Mehr dazu unter „Events & Unternehmen“."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Filmen Sie auch Veranstaltungen an Schulen und Akademien?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ja. Tag der offenen Tür, Abschlussfeiern und Infotage gehören fest zu meiner Arbeit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "In welcher Region sind Sie unterwegs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mein Schwerpunkt liegt in Köln, Bonn und ganz NRW. Für größere Projekte und Events reise ich gern deutschlandweit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Wie viele Korrekturschleifen sind enthalten?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Je nach Paket eine bis drei. Weitere Anpassungen sind jederzeit möglich."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Wofür darf ich die Videos nutzen?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sie erhalten die Nutzungsrechte für Website und Social Media. Für bezahlte Werbung und TV gibt es eine erweiterte Lizenz."
+            }
+          }
+        ]
+      }
     ]
   }
   </script>
@@ -74,34 +198,36 @@ cat > _head.html <<HEADEOF
   <link rel="stylesheet" href="styles/grain.css?v=$V" />
   <link rel="stylesheet" href="styles/preloader.css?v=$V" />
 
-  <!-- Unterhalb-des-Folds-CSS ist nicht render-blockierend: preload +
-       onload-Swap laedt es parallel, ohne den ersten Render zu verzoegern
-       (PageSpeed: "Anfragen zum Blockieren des Renderings"). noscript-
-       Fallback deckt Faelle ohne JS ab. -->
+  <link rel="preload" href="styles/zielgruppen.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload" href="styles/chance.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload" href="styles/usp.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/services.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/paket-modal.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-  <!-- <link rel="stylesheet" href="styles/divider.css?v=$V" /> --> <!-- Akkordeon deaktiviert, siehe SECTIONS unten -->
+  <link rel="preload" href="styles/pakete.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload" href="styles/ablauf.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload" href="styles/faq.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <!-- <link rel="stylesheet" href="styles/divider.css?v=$V" /> -->
   <link rel="preload" href="styles/testimonials.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/portfolio-intro.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/portfolio.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/portfolio-video.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-  <link rel="preload" href="styles/aat-showcase.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-  <link rel="preload" href="styles/noroo-showcase.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-  <link rel="preload" href="styles/project-showcase.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/more-work.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/behind-scenes.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/kontakt.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/footer.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript>
+    <link rel="stylesheet" href="styles/zielgruppen.css?v=$V" />
+    <link rel="stylesheet" href="styles/chance.css?v=$V" />
+    <link rel="stylesheet" href="styles/usp.css?v=$V" />
     <link rel="stylesheet" href="styles/services.css?v=$V" />
     <link rel="stylesheet" href="styles/paket-modal.css?v=$V" />
+    <link rel="stylesheet" href="styles/pakete.css?v=$V" />
+    <link rel="stylesheet" href="styles/ablauf.css?v=$V" />
+    <link rel="stylesheet" href="styles/faq.css?v=$V" />
     <link rel="stylesheet" href="styles/testimonials.css?v=$V" />
     <link rel="stylesheet" href="styles/portfolio-intro.css?v=$V" />
     <link rel="stylesheet" href="styles/portfolio.css?v=$V" />
     <link rel="stylesheet" href="styles/portfolio-video.css?v=$V" />
-    <link rel="stylesheet" href="styles/aat-showcase.css?v=$V" />
-    <link rel="stylesheet" href="styles/noroo-showcase.css?v=$V" />
-    <link rel="stylesheet" href="styles/project-showcase.css?v=$V" />
     <link rel="stylesheet" href="styles/more-work.css?v=$V" />
     <link rel="stylesheet" href="styles/behind-scenes.css?v=$V" />
     <link rel="stylesheet" href="styles/kontakt.css?v=$V" />
@@ -114,12 +240,6 @@ HEADEOF
 cat sections/preloader.html >> _head.html
 cat >> _head.html <<'EOF'
   <script>
-    // Preloader nur beim allerersten Seitenaufruf dieser Browser-Session zeigen,
-    // nicht wenn man z. B. von einer Projekt-Unterseite auf die Startseite
-    // zurueckkommt. Bewusst inline + OHNE defer/async direkt hinter dem
-    // Preloader-Markup, damit das Entfernen synchron waehrend des Parsens
-    // passiert -- js/preloader.js laeuft erst spaeter (defer) und wuerde
-    // sonst einen kurzen Flash des Preloaders nicht verhindern koennen.
     (function () {
       if (sessionStorage.getItem("smithVisualsPreloaderShown") === "1") {
         var el = document.getElementById("preloader");
@@ -151,11 +271,9 @@ cat > _tail.html <<TAILEOF
   <script src="js/hero.js?v=$V" defer></script>
   <script src="js/hero-typewriter.js?v=$V" defer></script>
   <script src="js/more-work.js?v=$V" defer></script>
-  <script src="js/project-showcase.js?v=$V" defer></script>
   <script src="js/kontakt.js?v=$V" defer></script>
   <script src="js/paket-modal.js?v=$V" defer></script>
   <script src="js/portfolio-video.js?v=$V" defer></script>
-  <script src="js/portfolio-carousel.js?v=$V" defer></script>
   <script src="js/testimonials-toggle.js?v=$V" defer></script>
   <script src="js/reveal.js?v=$V" defer></script>
 </body>
@@ -163,20 +281,25 @@ cat > _tail.html <<TAILEOF
 TAILEOF
 sed -i "s/\$V/$V/g" _tail.html
 
-# --- Abschnitte in Reihenfolge (auskommentieren = deaktivieren) -----------
+# --- Abschnitte in Reihenfolge (Briefing Relaunch 2026: 14 Sektionen) -----------
 SECTIONS=(
   sections/hero.html
   sections/nav.html
   __MAIN_OPEN__
+  sections/hero-intro.html
   sections/clients.html
-  sections/portfolio.html
+  sections/zielgruppen.html
+  sections/chance.html
+  sections/usp.html
   sections/services.html
-  # sections/divider.html      # <- Akkordeon: einkommentieren zum Reaktivieren
-  sections/testimonials.html
-  sections/project-showcase.html
+  sections/portfolio.html
   sections/more-work.html
-  sections/portfolio-video.html
+  sections/testimonials.html
   sections/behind-scenes.html
+  sections/portfolio-video.html
+  sections/ablauf.html
+  sections/pakete.html
+  sections/faq.html
   sections/kontakt.html
   __MAIN_CLOSE__
   sections/paket-modal.html
