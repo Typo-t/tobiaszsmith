@@ -215,18 +215,22 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 48px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
   border: none;
   border-radius: var(--radius-xs);
   background: var(--c-accent);
   color: var(--c-white);
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: var(--fs-label-btn);
-  letter-spacing: var(--ls-label);
+  font-size: var(--fs-body-sm);
+  letter-spacing: 0.1em;
+  line-height: 1.25;
+  text-align: center;
   text-transform: uppercase;
   cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-soft);
+  transition: background-color var(--dur-fast) var(--ease-soft), transform var(--dur-fast) var(--ease-soft);
 }
 
 .paket-card__cta:hover,
