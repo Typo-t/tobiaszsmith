@@ -52,7 +52,12 @@
     overflow-x: visible;
   }
   .testimonials__track {
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .testimonials__card {
+    flex: 0 1 calc((100% - 2 * var(--testimonials-gap)) / 3);
   }
 }
 
@@ -99,7 +104,6 @@
 
 .testimonials__text {
   width: 100%;
-  flex: 1;
   font-family: var(--font-body);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
@@ -140,6 +144,7 @@
 
 .testimonials__divider {
   width: 100%;
+  margin-top: auto;
   border-top: 1px solid var(--c-border-light);
 }
 

@@ -6,7 +6,7 @@
 
 .clients {
   --clients-gap: clamp(1.5rem, 4vw, 3rem);
-  --clients-dur: 32s;
+  --clients-dur: 42s;
 
   background: var(--c-light);
   padding-block: var(--space-6);
@@ -125,7 +125,7 @@
 
 @keyframes clients-scroll {
   from { transform: translateX(0); }
-  to   { transform: translateX(-100%); }
+  to   { transform: translateX(calc(-100% - var(--clients-gap))); }
 }
 
 /* Ruhige, statische Variante ohne Bewegung */
