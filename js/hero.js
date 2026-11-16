@@ -1,41 +1,67 @@
-// Smith Visuals — Hero-Parallax
-// Die Foto-Ebene (Ghost + scharfe Kopie) hinkt beim Scrollen leicht hinter
-// der Wortmarke her — klassischer Tiefeneffekt. BEIDE Fotos lesen dieselbe
-// CSS-Variable --hero-parallax-y (gesetzt hier), daher bewegen sie sich
-// immer exakt synchron, nie relativ zueinander.
+// Smith Visuals — Hero Video Controller
+// Startet das Showreel zuverlässig im Autoplay (stumm), pausiert es außerhalb
+// des Viewports zur Ressourcenschonung und steuert den Ton-Toggle-Button.
 
 (function () {
   var hero = document.getElementById('hero');
-  if (!hero) return;
+  var video = document.getElementById('hero-video');
+  var soundToggle = document.getElementById('hero-sound-toggle');
+  var soundLabel = soundToggle ? soundToggle.querySelector('.hero__sound-label') : null;
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!video) return;
 
-  var PARALLAX_FACTOR = 0.18;
-  var active = false;
-  var ticking = false;
-
-  function update() {
-    ticking = false;
-    if (!active) return;
-    var rect = hero.getBoundingClientRect();
-    var progress = Math.max(0, -rect.top);
-    var offset = Math.min(progress * PARALLAX_FACTOR, rect.height * PARALLAX_FACTOR);
-    hero.style.setProperty('--hero-parallax-y', offset.toFixed(1) + 'px');
+  // Autoplay sicherstellen (stumm)
+  video.muted = true;
+  var playPromise = video.play();
+  if (playPromise !== undefined) {
+    playPromise.catch(function () {
+      var resume = function () {
+        video.play().catch(function () {});
+        window.removeEventListener('click', resume);
+        window.removeEventListener('touchstart', resume);
+      };
+      window.addEventListener('click', resume, { once: true });
+      window.addEventListener('touchstart', resume, { once: true });
+    });
   }
 
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(update);
+  // Ton-Toggle (Unmute / Mute)
+  if (soundToggle) {
+    soundToggle.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (video.muted) {
+        video.muted = false;
+        soundToggle.classList.add('is-unmuted');
+        soundToggle.setAttribute('aria-pressed', 'true');
+        soundToggle.setAttribute('aria-label', 'Ton ausschalten');
+        if (soundLabel) soundLabel.textContent = 'Ton aus';
+        video.play().catch(function () {});
+      } else {
+        video.muted = true;
+        soundToggle.classList.remove('is-unmuted');
+        soundToggle.setAttribute('aria-pressed', 'false');
+        soundToggle.setAttribute('aria-label', 'Ton einschalten');
+        if (soundLabel) soundLabel.textContent = 'Ton an';
+      }
+    });
   }
 
-  // Nur aktiv rechnen, solange der Hero überhaupt in Sichtweite ist
-  // (der Rest der Seite ist lang — unnötige Scroll-Arbeit vermeiden).
-  var io = new IntersectionObserver(function (entries) {
-    active = entries[0].isIntersecting;
-    if (active) onScroll();
-  }, { rootMargin: '50% 0px' });
-  io.observe(hero);
+  // Ressourcenschonung: Pausieren, wenn der Hero weit aus dem Viewport gescrollt ist
+  if ('IntersectionObserver' in window && hero) {
+    var heroObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          if (video.paused) {
+            video.play().catch(function () {});
+          }
+        } else {
+          if (!video.paused) {
+            video.pause();
+          }
+        }
+      });
+    }, { rootMargin: '100px 0px' });
 
-  window.addEventListener('scroll', onScroll, { passive: true });
+    heroObserver.observe(hero);
+  }
 })();

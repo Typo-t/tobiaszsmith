@@ -15,25 +15,25 @@ cat > _head.html <<HEADEOF
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Imagefilme, Testimonials und Event-Videos für Bildungseinrichtungen, Akademien, Unternehmen und Veranstalter in Köln, Bonn und NRW. Einfach, schnell, aus einer Hand." />
+  <meta name="description" content="Professioneller Video-Content in Serie: Social-Media-Videos, Imagefilme, Interviews und Event-Videos für Unternehmen und Bildungseinrichtungen in Köln, Bonn und NRW. Ein Drehtag, Content für Monate." />
   <link rel="canonical" href="https://smithvisuals.de/" />
   <meta name="theme-color" content="#0a0a0c" />
-  <title>Smith Visuals | Imagefilme für Bildung und Event-Videos in Köln &amp; Bonn</title>
+  <title>Smith Visuals | Video-Content für Unternehmen und Bildung in Köln &amp; Bonn</title>
   <link rel="icon" type="image/svg+xml" href="assets/Favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
   <link rel="apple-touch-icon" href="assets/favicon-512.png" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Smith Visuals" />
-  <meta property="og:title" content="Smith Visuals | Imagefilme für Bildung. Aftermovies für Events." />
-  <meta property="og:description" content="Imagefilme, Testimonials und Event-Videos für Bildungseinrichtungen, Akademien, Unternehmen und Veranstalter in Köln, Bonn und NRW. Einfach, schnell, aus einer Hand." />
+  <meta property="og:title" content="Smith Visuals | Ein Drehtag. Content für Monate." />
+  <meta property="og:description" content="Professioneller Video-Content in Serie: Social-Media-Videos, Imagefilme, Interviews und Event-Videos für Unternehmen und Bildungseinrichtungen in Köln, Bonn und NRW. Ein Drehtag, Content für Monate." />
   <meta property="og:url" content="https://smithvisuals.de/" />
   <meta property="og:image" content="https://smithvisuals.de/assets/portfolio/og-image.jpg" />
   <meta property="og:locale" content="de_DE" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Smith Visuals | Imagefilme für Bildung. Aftermovies für Events." />
-  <meta name="twitter:description" content="Imagefilme, Testimonials und Event-Videos für Bildungseinrichtungen, Akademien, Unternehmen und Veranstalter in Köln, Bonn und NRW. Einfach, schnell, aus einer Hand." />
+  <meta name="twitter:title" content="Smith Visuals | Ein Drehtag. Content für Monate." />
+  <meta name="twitter:description" content="Professioneller Video-Content in Serie: Social-Media-Videos, Imagefilme, Interviews und Event-Videos für Unternehmen und Bildungseinrichtungen in Köln, Bonn und NRW. Ein Drehtag, Content für Monate." />
   <meta name="twitter:image" content="https://smithvisuals.de/assets/portfolio/og-image.jpg" />
 
   <script type="application/ld+json">
@@ -43,7 +43,7 @@ cat > _head.html <<HEADEOF
       {
         "@type": "LocalBusiness",
         "name": "Smith Visuals",
-        "description": "Imagefilme, Testimonials, Talking-Head-Videos und Event-Videos für Bildungseinrichtungen, Akademien, Unternehmen und Veranstalter in Köln, Bonn und NRW.",
+        "description": "Professioneller Video-Content in Serie: Social-Media-Videos, Imagefilme, Interviews und Event-Videos für Unternehmen und Bildungseinrichtungen in Köln, Bonn und NRW. Ein Drehtag, Content für Monate.",
         "founder": {
           "@type": "Person",
           "name": "Tobiasz Smith",
@@ -73,7 +73,7 @@ cat > _head.html <<HEADEOF
             "name": "Wie läuft eine Zusammenarbeit ab?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "In sechs Schritten: Erstgespräch, Konzept und Skript, Dreh mit Live-Regiemonitor, Schnitt und Sounddesign, Feedback und Übergabe. Sie haben die ganze Zeit einen festen Ansprechpartner."
+              "text": "In sechs Schritten: Erstgespräch, Konzept, Skript und Drehplan, Dreh mit Live-Regiemonitor, Schnitt und Sounddesign, Feedback und Übergabe, auf Wunsch inklusive Posting. Sie haben die ganze Zeit einen festen Ansprechpartner."
             }
           },
           {
@@ -121,7 +121,7 @@ cat > _head.html <<HEADEOF
             "name": "Wie viele Videos entstehen an einem Drehtag?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Mit Batch-Produktion sehr viele: Für Carlution sind 28 Kurzvideos aus 4 Stunden Dreh entstanden, für ein Berufskolleg acht Imagefilme an einem Tag."
+              "text": "Mit Batch-Produktion sehr viele: Für Carlution sind 28 Videos in 4 Stunden sowie 40 Videos in 8 Stunden entstanden, für ein Berufskolleg acht Imagefilme an einem Drehtag."
             }
           },
           {
@@ -142,10 +142,18 @@ cat > _head.html <<HEADEOF
           },
           {
             "@type": "Question",
+            "name": "Übernehmen Sie auch die Werbeanzeigen?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ja, auf Wunsch schalte und betreue ich Meta Ads auf Instagram und Facebook. Das Werbebudget zahlen Sie direkt an Meta, meine Betreuung wird separat abgerechnet."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Filmen Sie auch Events?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Ja, Events sind einer meiner zwei Schwerpunkte. Aftermovies, Interviews vor Ort sowie Vorträge und Panel-Talks in voller Länge, zum Beispiel für ESN & More Nutrition, Carlution x RTL und den eBus Summit. Mehr dazu unter „Events & Unternehmen“."
+              "text": "Ja, Events sind einer meiner Schwerpunkte. Aftermovies, Interviews vor Ort sowie Vorträge und Panel-Talks in voller Länge, zum Beispiel für ESN & More Nutrition, Carlution x RTL und den eBus Summit. Mehr dazu unter „Events“."
             }
           },
           {
@@ -199,14 +207,17 @@ cat > _head.html <<HEADEOF
   <link rel="stylesheet" href="styles/preloader.css?v=$V" />
 
   <link rel="preload" href="styles/zielgruppen.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload" href="styles/short-form.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/chance.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/usp.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload" href="styles/komplett-betreuung.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/services.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/paket-modal.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/pakete.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/ablauf.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/faq.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <!-- <link rel="stylesheet" href="styles/divider.css?v=$V" /> -->
+  <link rel="preload" href="styles/kennzahlen.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/testimonials.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/portfolio-intro.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" href="styles/portfolio.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
@@ -217,13 +228,16 @@ cat > _head.html <<HEADEOF
   <link rel="preload" href="styles/footer.css?v=$V" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript>
     <link rel="stylesheet" href="styles/zielgruppen.css?v=$V" />
+    <link rel="stylesheet" href="styles/short-form.css?v=$V" />
     <link rel="stylesheet" href="styles/chance.css?v=$V" />
     <link rel="stylesheet" href="styles/usp.css?v=$V" />
+    <link rel="stylesheet" href="styles/komplett-betreuung.css?v=$V" />
     <link rel="stylesheet" href="styles/services.css?v=$V" />
     <link rel="stylesheet" href="styles/paket-modal.css?v=$V" />
     <link rel="stylesheet" href="styles/pakete.css?v=$V" />
     <link rel="stylesheet" href="styles/ablauf.css?v=$V" />
     <link rel="stylesheet" href="styles/faq.css?v=$V" />
+    <link rel="stylesheet" href="styles/kennzahlen.css?v=$V" />
     <link rel="stylesheet" href="styles/testimonials.css?v=$V" />
     <link rel="stylesheet" href="styles/portfolio-intro.css?v=$V" />
     <link rel="stylesheet" href="styles/portfolio.css?v=$V" />
@@ -269,7 +283,7 @@ cat > _tail.html <<TAILEOF
   <script src="js/video-interaction.js?v=$V" defer></script>
   <script src="js/nav.js?v=$V" defer></script>
   <script src="js/hero.js?v=$V" defer></script>
-  <script src="js/hero-typewriter.js?v=$V" defer></script>
+  <!-- <script src="js/hero-typewriter.js?v=$V" defer></script> -->
   <script src="js/more-work.js?v=$V" defer></script>
   <script src="js/kontakt.js?v=$V" defer></script>
   <script src="js/paket-modal.js?v=$V" defer></script>
@@ -281,7 +295,7 @@ cat > _tail.html <<TAILEOF
 TAILEOF
 sed -i "s/\$V/$V/g" _tail.html
 
-# --- Abschnitte in Reihenfolge (Briefing Relaunch 2026: 14 Sektionen) -----------
+# --- Abschnitte in Reihenfolge (Nachtrag 11.11.2026: inkl. 4a, 6a, 8a) -----------
 SECTIONS=(
   sections/hero.html
   sections/nav.html
@@ -289,11 +303,14 @@ SECTIONS=(
   sections/hero-intro.html
   sections/clients.html
   sections/zielgruppen.html
+  sections/short-form.html
   sections/chance.html
   sections/usp.html
+  sections/komplett-betreuung.html
   sections/services.html
   sections/portfolio.html
   sections/more-work.html
+  sections/kennzahlen.html
   sections/testimonials.html
   sections/behind-scenes.html
   sections/portfolio-video.html

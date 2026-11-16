@@ -1,344 +1,162 @@
 /* =========================================================
    Smith Visuals — Hero
-   Figma: hero-section (17:466) — HELLER/weißer Wortmarken-Block
-   mit zwei überlagerten Foto-Ebenen (Ghost 40% + scharfe Kopie).
-   homepage-text-group (17:1004) — SEPARATER dunkler Tagline-Block.
-   Zwei eigenständige Sections, keine gemeinsame Hintergrundfarbe.
+   Vollbild-Showreel-Hero (ohne überlagerte Schrift, da alle Titel
+   und Logos bereits im Video integriert sind).
+   Spielt stumm im Autoplay/Loop; mit Ton-Toggle & Scroll-Pill.
    ========================================================= */
 
 .hero {
-  --hero-scale: 1;
-  --hero-tx: 0%;
-  --hero-ty: 0%;
-
-  --hero-pad-block: clamp(0.25rem, 0.1rem + 0.4vw, 0.5rem);
-  /* Verfügbare Höhe für die Stage nach Abzug des minimalen Innenabstands.
-     Der Scroll-CTA ist absolut positioniert (siehe .hero__scroll) und
-     zieht daher hier KEIN Budget ab. */
-  --hero-avail-h: calc(100svh - var(--nav-h, 88px) - var(--hero-pad-block) * 2);
-
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: var(--c-white);
-  padding-block: var(--hero-pad-block);
+  background-color: #F0EFEB; /* Farbabstimmung exakt zum Showreel-Leinwandton */
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  /* HARTE Obergrenze (nicht nur min-height!): Die Nav wird direkt nach dem
-     Hero gerendert (sticky) — würde der Hero durch seinen Inhalt höher als
-     der erste Bildschirm werden, verschwände die Nav unterhalb der Fold.
-     Diese feste Höhe garantiert das unabhängig von der Stage-Größe. */
+  /* Feste Höhe: Nav bleibt im ersten Viewport am unteren Rand sichtbar (sticky Docking) */
   height: calc(100svh - var(--nav-h, 88px));
-}
-
-/* ---------- Hintergrund-Typewriter: Category-Entry-Points ----------
-   Zwei sehr dezente (14% Deckkraft), statische Text-Ecken HINTER der
-   Stage, in der freien Diagonale oben-rechts / unten-links neben der
-   "SMITH VISUALS"-Wortmarke (nicht dahinter -- sonst nie sichtbar).
-   Jede Ecke tippt unabhaengig ihre EIGENE Phrasen-Liste ein
-   (js/hero-typewriter.js) -- oben rechts fuer eher private/einmalige
-   Anlaesse, unten links fuer eher gewerbliche/laufende Anlaesse,
-   spricht also unterschiedliche ICPs an derselben Stelle an.
-   Bewusst als eigenständige, absolut positionierte Elemente VOR
-   .hero__stage im DOM platziert (nicht als Kind der Stage!) — dadurch
-   bleibt das fragile Figma-Prozent-Koordinatensystem der Stage komplett
-   unangetastet, und die Flexbox-Zentrierung der Stage bleibt unberührt,
-   da position:absolute-Elemente nicht am Flex-Layout teilnehmen. */
-.hero__bg-type {
-  position: absolute;
-  z-index: 0;
-  max-width: 42%;
+  width: 100%;
   margin: 0;
-  pointer-events: none;
-  font-family: var(--font-display);
-  font-size: clamp(1.15rem, 0.9rem + 2.2vw, 2.5rem);
-  line-height: 1.15;
-  letter-spacing: var(--ls-display);
-  text-transform: uppercase;
-  color: var(--c-text-dark);
-  opacity: 0.14;
+  padding: 0;
 }
 
-.hero__bg-type--tr {
-  top: var(--space-5);
-  right: var(--space-5);
-  text-align: right;
-}
-
-.hero__bg-type--bl {
-  bottom: var(--space-5);
-  left: var(--space-5);
-  text-align: left;
-}
-
-.hero__bg-type-cursor {
-  display: inline-block;
-  width: 0.06em;
-  height: 0.9em;
-  margin-left: 0.06em;
-  background: currentColor;
-  vertical-align: -0.1em;
-  animation: hero-bg-type-blink 0.9s steps(1) infinite;
-}
-
-@keyframes hero-bg-type-blink {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0; }
-}
-
-@media (max-width: 768px) {
-  /* Auf Mobile ist neben der grossskalierten Wortmarke kaum freie Ecke
-     uebrig -- die untere rechte Ecke wuerde mit dem Foto kollidieren,
-     daher dort ausgeblendet, nur die obere bleibt. */
-  .hero__bg-type--bl {
-    display: none;
-  }
-
-  .hero__bg-type--tr {
-    max-width: 60%;
-    font-size: clamp(1rem, 0.85rem + 2vw, 1.5rem);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero__bg-type-cursor {
-    animation: none;
-    opacity: 0;
-  }
-}
-
-/* ---------- Stage: exaktes Figma-Koordinatensystem (1920×928) ----------
-   Wortmarke UND beide Foto-Ebenen sind Ausschnitte/Positionen aus DERSELBEN
-   Design-Leinwand. Alle drei werden hier als Prozentwerte dieser Leinwand
-   positioniert (kein JS nötig — Prozent skaliert automatisch mit der
-   Stage-Breite). So bleiben Wortmarke und Fotos IMMER exakt zueinander
-   ausgerichtet, unabhängig von der tatsächlichen Viewport-Breite.
-   Breite = min(volle Breite, die Breite die exakt in --hero-avail-h passt) —
-   auf breiten/niedrigen Viewports schrumpft die Stage proportional (statt
-   den Hero zu sprengen und die Nav aus dem ersten Bildschirm zu drücken). */
-.hero__stage {
-  position: relative;
-  flex-shrink: 0;
-  width: min(100%, calc(var(--hero-avail-h) * 1920 / 928));
-  aspect-ratio: 1920 / 928;
-}
-
-/* Beide Foto-Ebenen zeigen DASSELBE Foto (nur unterschiedlich freigestellt) —
-   Ghost (40%, Node 57:91) LIEGT HINTER der Wortmarke, die scharfe Kopie
-   (Node 56:77) DAVOR. Da beide exakt Figmas Bounding-Box übernehmen, deckt
-   sich die Person in beiden Ebenen pixelgenau — kein "Geister-Doppelbild"
-   mehr wie zuvor bei unabhängig positionierten Ausschnitten. */
-.hero__photo {
+.hero__video-container {
   position: absolute;
-  object-fit: fill;
-  pointer-events: none;
-  max-width: none;
-  /* Parallax beim Scrollen (js/hero.js setzt --hero-parallax-y).
-     BEIDE Ebenen lesen dieselbe Variable → niemals relative Verschiebung
-     zueinander, egal wie stark der Effekt ist. */
-  transform: translateY(var(--hero-parallax-y, 0px));
-  will-change: transform;
-}
-
-.hero__photo--ambient {
-  z-index: 1;
-  left: calc(28.4505% * var(--hero-scale) + var(--hero-tx));
-  top: calc(15.3017% * var(--hero-scale) + var(--hero-ty));
-  width: calc(93.3160% * var(--hero-scale));
-  height: calc(107.7586% * var(--hero-scale));
-  opacity: 0.4;
-}
-
-.hero__photo--main {
-  z-index: 3;
-  left: calc(39.2839% * var(--hero-scale) + var(--hero-tx));
-  top: calc(14.7629% * var(--hero-scale) + var(--hero-ty));
-  width: calc(94.1146% * var(--hero-scale));
-  height: calc(108.7284% * var(--hero-scale));
-}
-
-/* ---------- Wortmarke: echtes Vektor-SVG aus Figma (exaktes Kerning,
-   nicht per CSS-letter-spacing nachbaubar). ---------- */
-.hero__wordmark-container {
-  position: absolute;
-  z-index: 2;
-  left: 12.9914%;
-  top: 24.5690%;
-  width: 74.0172%;
-  height: 50.8620%;
-}
-
-.hero__wordmark {
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: left top;
+  overflow: hidden;
+  background-color: #F0EFEB;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* ---------- REC-Punkt: blinkt wie eine Kamera-Aufnahmeanzeige ----------
-   Der rote Punkt ist im SVG als statischer <circle> eingebrannt (nicht per
-   CSS animierbar). Trick: eine weiße Maske deckt den Original-Punkt exakt
-   ab, ein neuer HTML-Span blinkt darüber. Der Kreis liegt in BEIDEN SVGs
-   exakt in der oberen linken Ecke (cx=cy=r) — deshalb reicht `top:0;left:0`
-   (echte Länge, kein Prozentwert), unabhängig davon, ob die Container-Höhe
-   (mobil: `height:auto`) prozentual auflösbar ist oder nicht. */
-.hero__rec-dot-mask,
-.hero__rec-dot {
-  position: absolute;
-  top: 0;
-  left: 0;
-  aspect-ratio: 1 / 1;
-  border-radius: 50%;
-}
-
-.hero__rec-dot-mask {
-  width: 3.9%;
-  background: var(--c-white);
-}
-
-.hero__rec-dot {
-  width: 2.8879%;
-  background: var(--c-accent);
-  animation: hero-rec-blink 1.4s ease-in-out infinite;
-}
-
-/* Die Kreisfläche selbst bleibt immer voll deckend rot (sonst schimmert bei
-   niedriger Opacity die weiße Maske darunter durch und wirkt wie ein simples
-   Aufblitzen statt eines echten Leuchtens) — animiert wird stattdessen ein
-   roter Glow (box-shadow), der wie eine echte Kamera-Aufnahme-LED pulsiert. */
-@keyframes hero-rec-blink {
-  0%, 100% {
-    box-shadow: 0 0 4px 1px rgba(161, 25, 25, 0.55), 0 0 10px 3px rgba(161, 25, 25, 0.25);
-  }
-  50% {
-    box-shadow: 0 0 9px 4px rgba(161, 25, 25, 0.9), 0 0 22px 9px rgba(161, 25, 25, 0.5);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero__rec-dot { animation: none; }
+.hero__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
 }
 
 @media (max-width: 768px) {
   .hero {
-    --hero-scale: 2.1;
-    --hero-tx: -100%;
-    --hero-ty: 10%;
+    height: calc(100svh - var(--nav-h, 72px));
   }
 
-  .hero__wordmark-container {
-    left: 8%;
-    top: -100%;
-    width: 84%;
-    height: auto;
-  }
-
-  .hero__wordmark {
-    height: auto;
+  .hero__video {
+    /* Auf schmalen Bildschirmen sorgt contain dafür, dass kein Text/Logo beschnitten wird */
     object-fit: contain;
-  }
-
-  .hero__rec-dot-mask { width: 7.15%; }
-  .hero__rec-dot { width: 5.2959%; }
-
-  .hero__photo--ambient {
-    opacity: 1;
-    z-index: 3;
-  }
-  
-  .hero__photo--main {
-    display: none;
   }
 }
 
-/* ---------- Scroll-CTA: zeigt an, dass die Seite weitergeht ----------
-   Absolut positioniert (statt Flex-Geschwister der Stage) — zieht dadurch
-   KEIN Höhenbudget von der Bühne ab, die so wieder so groß wie zuvor sein
-   kann und trotzdem garantiert innerhalb des ersten Bildschirms bleibt. */
+/* ---------- Sound-Toggle ---------- */
+.hero__controls {
+  position: absolute;
+  bottom: clamp(1rem, 0.75rem + 1vw, 1.75rem);
+  right: clamp(1rem, 0.75rem + 1vw, 2rem);
+  z-index: 10;
+}
+
+.hero__sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-pill, 9999px);
+  background: rgba(6, 7, 9, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--fs-label-sm, 0.75rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--dur-fast, 180ms) var(--ease-soft);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.hero__sound-toggle:hover {
+  background: rgba(6, 7, 9, 0.95);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-1px);
+}
+
+.hero__sound-toggle:active {
+  transform: translateY(0);
+}
+
+.hero__sound-icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.hero__sound-toggle .hero__sound-icon--unmuted {
+  display: none;
+}
+.hero__sound-toggle.is-unmuted .hero__sound-icon--muted {
+  display: none;
+}
+.hero__sound-toggle.is-unmuted .hero__sound-icon--unmuted {
+  display: block;
+}
+.hero__sound-toggle.is-unmuted {
+  border-color: rgba(225, 69, 69, 0.6);
+  background: rgba(161, 25, 25, 0.9);
+}
+
+/* ---------- Scroll-Indikator ---------- */
 .hero__scroll {
   position: absolute;
   z-index: 4;
   left: 50%;
-  bottom: clamp(0.75rem, 0.5rem + 1vw, 1.5rem);
+  bottom: clamp(1rem, 0.75rem + 1vw, 1.75rem);
   transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
+  display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  color: var(--c-text-dark);
-  opacity: 0.55;
-  transition: opacity var(--dur-fast) var(--ease-soft);
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-pill, 9999px);
+  background: rgba(6, 7, 9, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--fs-label-sm, 0.75rem);
+  letter-spacing: var(--ls-label, 0.15em);
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all var(--dur-fast, 180ms) var(--ease-soft);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
 }
 
 .hero__scroll:hover,
 .hero__scroll:focus-visible {
-  opacity: 1;
-}
-
-.hero__scroll-label {
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: var(--fs-label-sm);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
+  background: rgba(6, 7, 9, 0.95);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateX(-50%) translateY(2px);
 }
 
 .hero__scroll-icon {
-  width: 1.1rem;
-  height: 1.1rem;
+  width: 1rem;
+  height: 1rem;
   animation: hero-scroll-bounce 1.8s ease-in-out infinite;
 }
 
 @keyframes hero-scroll-bounce {
   0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(0.3rem); }
+  50%      { transform: translateY(0.25rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero__scroll-icon { animation: none; }
-}
-
-/* ---------- Hero-CTA: Positionierung ----------
-   Wie .hero__scroll absolut positioniert -- kein Hoehenbudget-Verbrauch der
-   Stage, keine Kollision mit der harten .hero{height:...}-Grenze. Die
-   visuelle Optik kommt komplett von .btn.btn--primary (base.css) --
-   hier nur Position/Transform, keine Duplikation von Button-Styles. */
-.hero__cta {
-  position: absolute;
-  z-index: 4;
-  left: 50%;
-  bottom: clamp(4rem, 3rem + 3vw, 5.5rem);
-  transform: translateX(-50%);
-}
-
-.hero__cta:hover,
-.hero__cta:focus-visible {
-  transform: translateX(-50%) translateY(-2px);
-}
-
-.hero__cta:active {
-  transform: translateX(-50%) translateY(0);
-}
-
-@media (max-width: 768px) {
-  .hero__cta {
-    bottom: clamp(4.25rem, 3.75rem + 2vw, 5.5rem);
-  }
-}
-
-/* Auf sehr schmalen Screens ist der volle .btn-Text ("JETZT CONTENT
-   ERSCHAFFEN") zu breit fuer den zentrierten, absolut positionierten
-   Button -- er stoesst fast an beide Viewport-Raender. Nur hier minimal
-   verkleinern (Padding/Schriftgroesse), nicht global an .btn/.btn--primary
-   ruehren, da Portfolio-CTA und Kontakt-Quick-Links dort genug Platz haben. */
-@media (max-width: 400px) {
-  .hero__cta {
-    padding: 0.6rem 0.9rem;
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
-  }
 }
 
 /* ---------- Tagline-Block (dunkel, eigenständige Section) ---------- */
@@ -370,11 +188,6 @@
   max-width: 42rem;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero__photo { transform: none !important; }
-}
-
-
 .hero-intro__actions {
   display: flex;
   flex-wrap: wrap;
@@ -384,39 +197,11 @@
   margin-top: var(--space-2);
 }
 
-.hero-intro__showreel {
-  position: relative;
-  width: 100%;
-  max-width: 64rem;
-  margin-top: var(--space-5);
-  aspect-ratio: 16 / 9;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 1px solid var(--c-border-hair);
-  background: var(--c-bg-elevated);
-  box-shadow: var(--shadow-card);
-}
-
-.hero-intro__video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.hero-intro__showreel-badge {
-  position: absolute;
-  bottom: var(--space-3);
-  left: var(--space-3);
-  padding: 0.35rem 0.75rem;
-  border-radius: var(--radius-xs);
-  background: rgba(6, 7, 9, 0.82);
-  border: 1px solid var(--c-border-hair);
-  color: var(--c-white);
+.hero-intro__trust {
   font-family: var(--font-body);
-  font-weight: 700;
-  font-size: var(--fs-label-sm);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  pointer-events: none;
+  font-size: var(--fs-body-sm);
+  font-weight: 500;
+  color: var(--c-text-dim);
+  max-width: 44rem;
+  line-height: var(--lh-body);
 }
