@@ -6,14 +6,37 @@
    ========================================================= */
 
 .nav {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: var(--z-nav);
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  transition: background-color var(--dur-base) var(--ease-soft),
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: var(--z-nav, 1000);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color var(--dur-base) var(--ease-soft),
               box-shadow var(--dur-base) var(--ease-soft);
+}
+
+/* Auf Seiten mit Vollbild-Hero startet die Leiste ausgeblendet und faded beim Scrollen ein */
+.has-hero .nav {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-8px);
+}
+
+.has-hero .nav.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Sanfter Versatz für Ankersprünge unter die fixierte Leiste */
+[id] {
+  scroll-margin-top: clamp(4.5rem, 4rem + 1vw, 6rem);
 }
 
 /* Beim Scrollen etwas satter + Schatten für Tiefe (dezent, kein Layout-Shift) */

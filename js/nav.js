@@ -9,6 +9,32 @@
   var scrim = document.getElementById('nav-scrim');
   if (!nav || !toggle || !mobile || !scrim) return;
 
+  var hero = document.getElementById('hero');
+
+  // --- Fade-in der Nav beim Runterscrollen (wenn Vollbild-Hero vorhanden) ---
+  if (hero) {
+    document.body.classList.add('has-hero');
+
+    var SCROLL_FADE_THRESHOLD = 80;
+    var tickingFade = false;
+
+    function updateNavVisibility() {
+      var shouldBeVisible = window.scrollY > SCROLL_FADE_THRESHOLD;
+      nav.classList.toggle('is-visible', shouldBeVisible);
+      tickingFade = false;
+    }
+
+    window.addEventListener('scroll', function () {
+      if (!tickingFade) {
+        window.requestAnimationFrame(updateNavVisibility);
+        tickingFade = true;
+      }
+    }, { passive: true });
+
+    updateNavVisibility();
+  }
+
+
   // --- Nav-Höhe messen (für Hero: 100svh - Nav, echtes Viewport-Fuellen) ---
   var navHeightRO = new ResizeObserver(function () {
     document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px');
