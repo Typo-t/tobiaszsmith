@@ -1,95 +1,75 @@
-<section class="services" id="services">
+<section class="services services--bento" id="was-ich-produziere">
   <div class="container services__inner">
     <div class="services__header reveal">
-      <p class="eyebrow services__eyebrow">Angebot</p>
-      <h2 class="section-title services__title">Leistungen</h2>
+      <h2 class="section-title services__bento-title">WAS ICH F&Uuml;R DICH PRODUZIERE</h2>
     </div>
 
-    <div class="services__grid reveal--stagger">
-      <article class="services__card services__card--dark reveal">
-        <div class="services__icon-box" aria-hidden="true">
-          <svg class="services__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="7" width="13" height="10" rx="2"></rect>
-            <circle cx="8.5" cy="12" r="2.5"></circle>
-            <path d="M15 10.5 22 7v10l-7-3.5"></path>
-          </svg>
+    <div class="services__bento-grid reveal--stagger">
+      <!-- Card 1: Social Media Content (Links groß, 2 Zeilen) -->
+      <article class="services__bento-card services__bento-card--large reveal">
+        <div class="services__bento-bg" aria-hidden="true">
+          <img
+            src="assets/fotos/W11_social_gym.webp"
+            alt="Social Media Video-Shoot im Gym"
+            loading="lazy"
+            width="800"
+            height="1000"
+            class="services__bento-img"
+          />
+          <div class="services__bento-overlay"></div>
         </div>
-        <h3 class="services__card-title">Imagefilme</h3>
-        <p class="services__card-text">Der Film für Website und Tag der offenen Tür. Zeigt in 2 bis 5 Minuten, wofür Ihre Einrichtung steht.</p>
-        <a href="#pakete" class="services__cta">Pakete</a>
+        <div class="services__bento-content">
+          <h3 class="services__bento-name">SOCIAL MEDIA CONTENT</h3>
+          <p class="services__bento-desc">TikToks, Reels und Karussells, die h&auml;ngen bleiben. Strategisch fundierter Content, der organische Reichweite aufbaut.</p>
+          <a href="#short-form-serie" class="services__bento-link" aria-label="Mehr zu Social Media Content erfahren">
+            <span class="services__bento-arrow">&rarr;</span>
+          </a>
+        </div>
       </article>
 
-      <article class="services__card services__card--light reveal">
-        <div class="services__icon-box" aria-hidden="true">
-          <svg class="services__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
-            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-            <line x1="12" x2="12" y1="19" y2="22"></line>
-          </svg>
+      <!-- Card 2: Videografie (Rechts oben) -->
+      <article class="services__bento-card reveal">
+        <div class="services__bento-bg" aria-hidden="true">
+          <img
+            src="assets/fotos/W12_corporate_event.webp"
+            alt="Videografie und Event-Setup"
+            loading="lazy"
+            width="800"
+            height="500"
+            class="services__bento-img"
+          />
+          <div class="services__bento-overlay"></div>
         </div>
-        <h3 class="services__card-title">Events</h3>
-        <p class="services__card-text">Aftermovie, Interviews vor Ort, Vorträge und Panel-Talks in voller Länge, Teaser am nächsten Tag, Fotos. Mehr unter <a href="events/" class="services__inline-link">„Events &amp; Unternehmen“</a>.</p>
-        <a href="events/" class="services__cta">Events &amp; Unternehmen</a>
+        <div class="services__bento-content">
+          <h3 class="services__bento-name">VIDEOGRAFIE</h3>
+          <p class="services__bento-desc">Cineastische Imagefilme, High-End-Testimonials und Drohnenaufnahmen, die Emotionen wecken und Vertrauen schaffen.</p>
+          <a href="#portfolio" class="services__bento-link" aria-label="Mehr zu Videografie erfahren">
+            <span class="services__bento-arrow">&rarr;</span>
+          </a>
+        </div>
       </article>
 
-      <article class="services__card services__card--dark reveal">
-        <div class="services__icon-box" aria-hidden="true">
-          <svg class="services__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-          </svg>
+      <!-- Card 3: Foto-Shootings (Rechts unten mit Rolex-Uhr-Motiv) -->
+      <article class="services__bento-card reveal">
+        <div class="services__bento-bg" aria-hidden="true">
+          <img
+            src="assets/fotos/W13_product_watch.webp"
+            alt="Produkt- und Corporate-Fotografie"
+            loading="lazy"
+            width="800"
+            height="500"
+            class="services__bento-img"
+          />
+          <div class="services__bento-overlay"></div>
         </div>
-        <h3 class="services__card-title">Testimonials</h3>
-        <p class="services__card-text">Echte Stimmen von Schülern, Azubis und Kunden. Das stärkste Argument für neue Bewerber.</p>
-        <a href="#pakete" class="services__cta">Pakete</a>
-      </article>
-
-      <article class="services__card services__card--light reveal">
-        <div class="services__icon-box" aria-hidden="true">
-          <svg class="services__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-            <circle cx="9" cy="7" r="4"></circle>
-            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-          </svg>
+        <div class="services__bento-content">
+          <h3 class="services__bento-name">FOTO-SHOOTINGS</h3>
+          <p class="services__bento-desc">Produkt-, Lifestyle- und Corporate-Shootings, druckreif geliefert und abgestimmt auf Web, Print und Social.</p>
+          <a href="#kontakt" class="services__bento-link" aria-label="Mehr zu Foto-Shootings erfahren">
+            <span class="services__bento-arrow">&rarr;</span>
+          </a>
         </div>
-        <h3 class="services__card-title">Talking-Head-Videos</h3>
-        <p class="services__card-text">Schulleitung, Dozenten und Geschäftsführung sprechen direkt in die Kamera: als Begrüßung, Expertenwissen oder Schulungsvideo.</p>
-        <a href="#pakete" class="services__cta">Pakete</a>
       </article>
-
-      <article class="services__card services__card--dark reveal">
-        <div class="services__icon-box" aria-hidden="true">
-          <svg class="services__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-            <line x1="12" y1="18" x2="12.01" y2="18"></line>
-          </svg>
-        </div>
-        <h3 class="services__card-title">Social Media Reels</h3>
-        <p class="services__card-text">Laufender Content für Instagram und TikTok, effizient in Batch-Produktion.</p>
-        <a href="#pakete" class="services__cta">Pakete</a>
-      </article>
-
-      <article class="services__card services__card--light reveal">
-        <div class="services__icon-box" aria-hidden="true">
-          <svg class="services__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 20h9"></path>
-            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
-          </svg>
-        </div>
-        <h3 class="services__card-title">Social Media Betreuung</h3>
-        <p class="services__card-text">Captions, Hashtags, Posting und Stories. Ihr Kanal läuft, Sie konzentrieren sich auf Ihr Kerngeschäft.</p>
-        <a href="#pakete" class="services__cta">Pakete</a>
-      </article>
-    </div>
-
-    <div class="services__addon reveal">
-      <div class="services__addon-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
-          <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path>
-          <circle cx="12" cy="13" r="3"></circle>
-        </svg>
-      </div>
-      <p class="services__addon-text"><strong>Fotografie als Add-on:</strong> Fotos am selben Dreh- oder Eventtag, auch Team- und Mitarbeiterfotos, auf Wunsch dazu buchbar.</p>
     </div>
   </div>
 </section>

@@ -1,193 +1,157 @@
 /* =========================================================
-   Smith Visuals — Services Section
-   Figma node 17:468 · Überschrift „SERVICE" + 3 Leistungs-Cards
-   Mobile-first: Cards stapeln ab 375px, Grid ab 880px.
+   Smith Visuals — Services Section (Bento Grid)
+   "WAS ICH FÜR DICH PRODUZIERE"
    ========================================================= */
 
-.services {
-  --services-radius: var(--radius-xs);
-
-  background: var(--c-white);
+.services--bento {
+  background: var(--c-bg);
   padding-block: var(--space-8);
+  position: relative;
+  overflow: hidden;
 }
 
 .services__inner {
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: var(--space-6);
 }
 
-.services__title {
-  color: var(--c-text-dark);
-  text-align: center;
+.services__header {
+  text-align: left;
 }
 
-.services__grid {
+.services__bento-title {
+  color: #FFFFFF;
+  font-family: var(--font-display, "League Gothic", sans-serif);
+  font-size: clamp(2.5rem, 1.8rem + 4vw, 5rem);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* 2-Spalten Bento Grid */
+.services__bento-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-5);
+  gap: var(--space-4);
   width: 100%;
 }
 
-@media (min-width: 880px) {
-  .services__grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-6);
+@media (min-width: 820px) {
+  .services__bento-grid {
+    grid-template-columns: 1.15fr 1fr;
+    grid-template-rows: 260px 260px;
+    gap: var(--space-5);
+  }
+
+  .services__bento-card--large {
+    grid-row: 1 / 3;
+    height: 100%;
   }
 }
 
-/* ---------- Card ----------
-   Figma-Maß (Node 17:1014): 522.67×350px, padding 40px, gap 24px —
-   die 350px Höhe ergibt sich dort rein aus Inhalt+Padding+Gap, nicht
-   aus einer erzwungenen Mindesthöhe. Fluid zwischen Mobile und diesem
-   Desktop-Zielwert skaliert (kein Space-Token, da Figma-Fixwerte). */
-.services__card {
-  --card-gap: clamp(0.875rem, 0.7rem + 0.75vw, 1.25rem); /* 14px → 20px */
-
+/* Bento Card */
+.services__bento-card {
+  position: relative;
+  border-radius: var(--radius-sm, 6px);
+  overflow: hidden;
+  min-height: 240px;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: var(--card-gap);
-  padding: var(--space-card-pad);
-  border-radius: var(--services-radius);
-  box-shadow: var(--shadow-card);
-  transition: transform var(--dur-fast) var(--ease-soft), box-shadow var(--dur-fast) var(--ease-soft);
+  justify-content: flex-end;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--c-bg-elevated);
+  transition: transform var(--dur-base) var(--ease-soft),
+              border-color var(--dur-base) var(--ease-soft),
+              box-shadow var(--dur-base) var(--ease-soft);
 }
 
-@media (hover: hover) {
-  .services__card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
-  }
+.services__bento-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(225, 69, 69, 0.45);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
 }
 
-.services__card:focus-within {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+.services__bento-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .services__card {
-    transition: none;
-  }
+.services__bento-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.services__card--dark {
-  background: var(--c-bg);
-  color: var(--c-white);
+.services__bento-card:hover .services__bento-img {
+  transform: scale(1.05);
 }
 
-.services__card--light {
-  background: var(--c-light);
-  color: var(--c-text-dark);
+.services__bento-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6, 7, 9, 0.95) 0%, rgba(6, 7, 9, 0.55) 55%, rgba(6, 7, 9, 0.3) 100%);
+  transition: background-color var(--dur-base) var(--ease-soft);
 }
 
-.services__icon-box {
+.services__bento-card:hover .services__bento-overlay {
+  background: linear-gradient(to top, rgba(6, 7, 9, 0.98) 0%, rgba(6, 7, 9, 0.45) 55%, rgba(6, 7, 9, 0.2) 100%);
+}
+
+.services__bento-content {
+  position: relative;
+  z-index: 2;
+  padding: clamp(1.25rem, 1rem + 1vw, 2rem);
   display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--services-radius);
-  background: var(--c-accent);
+  flex-direction: column;
+  gap: 0.6rem;
 }
 
-.services__icon {
-  width: 20px;
-  height: 20px;
-  color: var(--c-white);
-}
-
-.services__card-title {
-  font-family: var(--font-body);
-  font-weight: 400;
-  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem); /* 18.4px → 24px, statt --fs-subheading (28px) */
-  line-height: var(--lh-tight);
-}
-
-.services__card-text {
-  font-family: var(--font-body);
-  font-size: var(--fs-body-sm);
-  line-height: var(--lh-body);
-}
-
-.services__cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 48px;
-  padding-inline: var(--space-4);
-  border: none;
-  cursor: pointer;
-  font: inherit;
-  font-family: var(--font-display);
-  font-size: var(--fs-display-btn);
-  letter-spacing: var(--ls-display);
+.services__bento-name {
+  margin: 0;
+  color: #FFFFFF;
+  font-family: var(--font-display, "League Gothic", sans-serif);
+  font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.75rem);
+  letter-spacing: 0.03em;
   text-transform: uppercase;
+  line-height: 1;
 }
 
-.services__card--dark .services__cta {
-  background: var(--c-white);
-  color: var(--c-accent);
+.services__bento-desc {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-family: var(--font-body);
+  font-size: clamp(0.8125rem, 0.75rem + 0.25vw, 0.9375rem);
+  line-height: 1.5;
+  max-width: 30rem;
 }
 
-.services__card--light .services__cta {
-  background: var(--c-bg);
-  color: var(--c-white);
-}
-
-.services__header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-2);
-  text-align: center;
-}
-
-.services__eyebrow {
-  color: var(--c-accent);
-}
-
-.services__card-text {
-  flex: 1;
-}
-
-.services__inline-link {
-  color: var(--c-accent);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.services__addon {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  width: 100%;
-  padding: var(--space-4) var(--space-5);
-  background: var(--c-light);
-  border: 1px solid var(--c-border-light);
-  border-left: 4px solid var(--c-accent);
-  border-radius: var(--services-radius);
-  color: var(--c-text-dark);
-}
-
-.services__addon-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+.services__bento-link {
+  position: absolute;
+  right: clamp(1.25rem, 1rem + 1vw, 2rem);
+  bottom: clamp(1.25rem, 1rem + 1vw, 2rem);
   width: 2.5rem;
   height: 2.5rem;
-  border-radius: var(--services-radius);
-  background: var(--c-accent);
-  color: var(--c-white);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(6, 7, 9, 0.6);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: all var(--dur-fast) var(--ease-soft);
 }
 
-.services__addon-text {
-  font-size: var(--fs-body);
-  line-height: var(--lh-body);
-  color: var(--c-text-dark);
+.services__bento-card:hover .services__bento-link {
+  background: var(--c-accent, #A11919);
+  border-color: var(--c-accent, #A11919);
+  transform: scale(1.08);
 }

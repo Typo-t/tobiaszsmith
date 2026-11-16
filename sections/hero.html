@@ -1,6 +1,5 @@
-<section class="hero hero--video" id="hero">
-  <h1 class="visually-hidden">Smith Visuals — Videoproduktion in Köln, Bonn &amp; NRW. Ein Drehtag, Content für Monate.</h1>
-
+<section class="hero hero--cinematic" id="hero">
+  <!-- Hintergrund-Showreel-Video -->
   <div class="hero__video-container">
     <video
       id="hero-video"
@@ -11,29 +10,57 @@
       playsinline
       poster="assets/portfolio/hero-showreel-poster.webp"
       preload="auto"
-      aria-label="Smith Visuals Showreel — Ein Drehtag. Content für Monate."
+      aria-label="Smith Visuals Showreel"
     >
       <source src="assets/portfolio/hero-showreel.mp4" type="video/mp4" />
       <track kind="captions" src="assets/captions/none.vtt" srclang="de" label="Keine Sprache">
     </video>
+    <div class="hero__video-overlay" aria-hidden="true"></div>
   </div>
 
-  <div class="hero__controls">
-    <button type="button" class="hero__sound-toggle" id="hero-sound-toggle" aria-label="Ton einschalten" title="Ton ein-/ausschalten">
-      <svg class="hero__sound-icon hero__sound-icon--muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-        <line x1="23" y1="9" x2="17" y2="15"></line>
-        <line x1="17" y1="9" x2="23" y2="15"></line>
-      </svg>
-      <svg class="hero__sound-icon hero__sound-icon--unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-      </svg>
-      <span class="hero__sound-label">Ton an</span>
-    </button>
+  <!-- Kamera-HUD & Overlay-Inhalte -->
+  <div class="hero__hud container">
+    <div class="hero__hud-top">
+      <div class="hero__rec">
+        <span class="hero__rec-dot" aria-hidden="true"></span>
+        <span class="hero__rec-label">REC</span>
+        <span class="hero__timecode" id="hero-timecode" aria-label="Aufnahme-Timecode">00:00:10:10</span>
+      </div>
+      <p class="hero__tagline">VIDEOGRAFIE &amp; FOTOGRAFIE &middot; K&Ouml;LN &middot; BONN &middot; NRW</p>
+    </div>
+
+    <div class="hero__content">
+      <h1 class="hero__title">
+        <span class="hero__title-line">CINEMATIC VISUALS</span>
+        <span class="hero__title-line hero__title-line--accent">FOR MODERN BRANDS</span>
+      </h1>
+      <p class="hero__sub">Cineastische Videos und hochwertige Fotos f&uuml;r Unternehmen, Marken und Kreative.</p>
+
+      <div class="hero__ticker">
+        <span class="hero__ticker-prefix">ICH PRODUZIERE </span>
+        <span class="hero__ticker-word" id="hero-ticker-word">REELS</span>
+        <span class="hero__ticker-cursor" aria-hidden="true"></span>
+      </div>
+
+      <div class="hero__actions">
+        <a href="#kontakt" class="btn btn--primary hero__btn">Projekt starten &rarr;</a>
+        <a href="#portfolio" class="btn btn--ghost hero__btn">Arbeiten ansehen &rarr;</a>
+        <button type="button" class="hero__sound-btn" id="hero-sound-toggle" aria-label="Showreel mit Ton ansehen">
+          <svg class="hero__sound-icon hero__sound-icon--play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          <svg class="hero__sound-icon hero__sound-icon--mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <span class="hero__sound-text">Showreel mit Ton ansehen</span>
+        </button>
+      </div>
+    </div>
   </div>
 
-  <a class="hero__scroll" href="#hero-intro" aria-label="Nach unten scrollen">
+  <a class="hero__scroll" href="#was-ich-produziere" aria-label="Nach unten scrollen">
     <span class="hero__scroll-label">Scroll</span>
     <svg class="hero__scroll-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
       <path d="M12 5v14M6 13l6 6 6-6" />
