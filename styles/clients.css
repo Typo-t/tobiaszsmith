@@ -101,27 +101,7 @@
   filter: grayscale(0) opacity(1);
 }
 
-/* Zwei Logos (Villa First, Sport-Treff) sind reinweiße Wortmarken auf
-   transparentem Grund — auf der hellen Leiste sonst unsichtbar. Bekommen
-   einen dunklen Chip als Träger; Graustufen-Filter macht hier keinen Sinn
-   (Logo ist bereits neutral/weiß), daher eigener, einfacherer Hover. */
-.clients__logo--chip {
-  padding: 0.5em 0.9em;
-  border-radius: var(--radius-sm);
-  background: var(--c-bg);
-}
-
-.clients__logo--chip img {
-  filter: none;
-  opacity: 0.85;
-  transition: opacity var(--dur-fast) var(--ease-soft);
-}
-
-.clients__logo--chip:hover img,
-.clients__logo--chip:focus-within img {
-  filter: none;
-  opacity: 1;
-}
+/* Alle Logos sind nun direkt als transparente dunkle Grafiken eingebunden */
 
 @keyframes clients-scroll {
   from { transform: translateX(0); }
