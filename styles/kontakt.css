@@ -476,3 +476,20 @@ a.kontakt__item-value:focus-visible {
     transition-duration: 0.001ms;
   }
 }
+
+.kontakt__photo-wrap {
+  width: 100%;
+  max-width: 28rem;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--c-border-hair);
+}
+
+.kontakt__photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}

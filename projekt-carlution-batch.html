@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Carlution | Batch-Produktion (28 Kurzvideos aus 4 Stunden Dreh) | Smith Visuals</title>
-  <meta name="description" content="Für Carlution sind in einer strukturierten Batch-Produktion 28 Kurzvideos aus nur 4 Stunden Drehzeit entstanden, ergänzt durch fortlaufende Produktionen in Autohäusern.">
+  <title>Carlution | Batch-Produktion (28 Videos in 4 Std. &amp; 40 Videos in 8 Std.) | Smith Visuals</title>
+  <meta name="description" content="Für Carlution sind in zwei strukturierten Batch-Produktionen erst 28 Kurzvideos in 4 Stunden und anschließend 40 Videos in 8 Stunden Drehzeit entstanden.">
   <link rel="icon" type="image/svg+xml" href="assets/Favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/favicon-512.png">
-  <link rel="stylesheet" href="styles/fonts.css?v=1">
-  <link rel="stylesheet" href="styles/tokens.css?v=1">
-  <link rel="stylesheet" href="styles/base.css?v=1">
-  <link rel="stylesheet" href="styles/portfolio.css?v=1">
+  <link rel="stylesheet" href="styles/fonts.css?v=2">
+  <link rel="stylesheet" href="styles/tokens.css?v=2">
+  <link rel="stylesheet" href="styles/base.css?v=2">
+  <link rel="stylesheet" href="styles/portfolio.css?v=2">
   <style>
     body { background: var(--c-bg); color: var(--c-text); }
     .project-header {
@@ -30,9 +30,7 @@
       transition: color 0.2s ease;
     }
     .back-btn:hover { color: var(--c-white); }
-    .project-title {
-      margin-top: var(--space-4);
-    }
+    .project-title { margin-top: var(--space-4); }
     .project-lead {
       margin-top: var(--space-3);
       max-width: 65ch;
@@ -50,11 +48,7 @@
       border: 1px solid var(--c-border-hair);
       border-radius: var(--radius-md);
     }
-    .project-fact {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
+    .project-fact { display: flex; flex-direction: column; gap: 0.25rem; }
     .project-fact__label {
       font-size: var(--fs-label-sm);
       font-weight: 700;
@@ -66,6 +60,46 @@
       font-size: var(--fs-body);
       font-weight: 600;
       color: var(--c-text);
+    }
+    .project-bts {
+      margin-bottom: var(--space-6);
+      background: var(--c-bg-elevated);
+      border: 1px solid var(--c-border-hair);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .project-bts img {
+      width: 100%;
+      max-height: 28rem;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+    }
+    .project-bts figcaption {
+      padding: var(--space-3) var(--space-4);
+      font-size: var(--fs-body-sm);
+      color: var(--c-text-dim);
+    }
+    .project-quote {
+      margin-top: var(--space-6);
+      padding: var(--space-5) var(--space-6);
+      background: var(--c-bg-elevated);
+      border: 1px solid var(--c-border-hair);
+      border-left: 4px solid var(--c-accent);
+      border-radius: var(--radius-md);
+    }
+    .project-quote p {
+      font-size: clamp(1.15rem, 1rem + 0.5vw, 1.45rem);
+      font-weight: 600;
+      color: var(--c-text);
+    }
+    .project-quote footer {
+      margin-top: var(--space-2);
+      font-size: var(--fs-body-sm);
+      font-weight: 700;
+      color: var(--c-accent-on-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
     .project-cta {
       margin-top: var(--space-7);
@@ -83,31 +117,36 @@
 <body>
   <header class="project-header">
     <div class="container">
-      <a href="index.html#more-work" class="back-btn">&larr; Zurück zur Übersicht</a>
-      <h1 class="project-title section-title">Carlution | Batch-Produktion (28 Kurzvideos aus 4 Stunden Dreh)</h1>
-      <p class="project-lead">Für Carlution sind in einer strukturierten Batch-Produktion 28 Kurzvideos aus nur 4 Stunden Drehzeit entstanden, ergänzt durch fortlaufende Produktionen in Autohäusern.</p>
+      <a href="index.html#portfolio" class="back-btn">&larr; Zurück zur Übersicht</a>
+      <h1 class="project-title section-title">Carlution | Batch-Produktion in Serie</h1>
+      <p class="project-lead">Für Carlution sind durch klare Vorab-Planung und fertige Skripte in zwei Batch-Drehs erst 28 Videos in 4 Stunden und anschließend 40 Videos in 8 Stunden entstanden – ergänzt durch fortlaufende Produktionen in Autohäusern.</p>
       <div class="project-facts">
         <div class="project-fact">
           <span class="project-fact__label">Kunde</span>
           <span class="project-fact__value">Carlution</span>
         </div>
         <div class="project-fact">
-          <span class="project-fact__label">Format</span>
-          <span class="project-fact__value">Social Media Batch-Produktion & Autohaus-Produktionen</span>
+          <span class="project-fact__label">Batch-Dreh 1</span>
+          <span class="project-fact__value">28 Videos in 4 Stunden Drehzeit</span>
         </div>
         <div class="project-fact">
-          <span class="project-fact__label">Effizienz</span>
-          <span class="project-fact__value">28 schnittfertige Kurzvideos aus 4 Stunden Drehzeit</span>
+          <span class="project-fact__label">Batch-Dreh 2</span>
+          <span class="project-fact__value">40 Videos in 8 Stunden Drehzeit</span>
         </div>
         <div class="project-fact">
           <span class="project-fact__label">Einsatz</span>
-          <span class="project-fact__value">Instagram, TikTok, LinkedIn & Vertriebskommunikation</span>
+          <span class="project-fact__value">Instagram, TikTok, LinkedIn &amp; Vertrieb</span>
         </div>
       </div>
     </div>
   </header>
 
   <main class="container" style="padding-bottom: var(--space-8);">
+    <figure class="project-bts">
+      <img src="assets/fotos/W12_unternehmen-carlution.webp" alt="Carlution: Interview-Dreh mit Live-Regiemonitor" loading="lazy" width="750" height="1000" />
+      <figcaption>Behind the Scenes: Interview- und Batch-Dreh für Carlution mit Live-Regiemonitor</figcaption>
+    </figure>
+
     <ul class="portfolio__grid">
       <li class="portfolio__item">
         <video class="portfolio__img portfolio__media" data-src="assets/previews/Interview1.mp4" muted loop playsinline><track kind="captions" src="assets/captions/none.vtt" srclang="de" label="Keine Sprache"></video>
@@ -120,13 +159,20 @@
       </li>
     </ul>
 
+    <!-- Freigabe durch Toby ausstehend (Nachtrag S. 7 & S. 9: „Die beiden neuen Zitate bitte erst online stellen, wenn Toby die Freigabe bestätigt hat."):
+    <blockquote class="project-quote">
+      <p>„Mega, wie professionell, sympathisch gut und so unkompliziert mit dir zu arbeiten ist."</p>
+      <footer>Carlution</footer>
+    </blockquote>
+    -->
+
     <div class="project-cta">
       <h2 class="section-title" style="font-size: clamp(1.8rem, 1.4rem + 2vw, 3rem);">Ähnliches Projekt geplant?</h2>
-      <p style="color: var(--c-text-dim); max-width: 55ch;">Lassen Sie uns in einem kostenlosen Erstgespräch klären, wie wir Ihre Einrichtung, Ihr Unternehmen oder Ihr Event optimal in Szene setzen.</p>
+      <p style="color: var(--c-text-dim); max-width: 55ch;">Lassen Sie uns in einem kostenlosen Erstgespräch klären, wie wir Ihre Content-Serie planen und an einem Drehtag umsetzen.</p>
       <a href="index.html?anfrage=Unternehmen#kontakt" class="btn btn--primary">Kostenloses Erstgespräch vereinbaren</a>
     </div>
   </main>
 
-  <script src="js/video-interaction.js?v=1"></script>
+  <script src="js/video-interaction.js?v=2"></script>
 </body>
 </html>

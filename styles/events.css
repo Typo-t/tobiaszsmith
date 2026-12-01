@@ -1,16 +1,47 @@
 /* =========================================================
-   Smith Visuals — /events Unterseite (Kapitel 05)
-   Event-Videos & Unternehmen
+   Smith Visuals — /events Unterseite (Nachtrag 11.11.2026)
+   Hero mit Foto W15 + Event-Videos mit Foto W10
    ========================================================= */
 
 .ev-hero {
+  position: relative;
+  min-height: 68vh;
+  display: flex;
+  align-items: center;
   background-color: var(--c-bg);
-  background-image: radial-gradient(circle at 80% 20%, rgba(161, 25, 25, 0.38) 0%, transparent 65%);
   padding-block: var(--space-8);
   border-bottom: 1px solid var(--c-border-hair);
+  overflow: hidden;
+}
+
+.ev-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.ev-hero__bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 75% center;
+  display: block;
+}
+
+.ev-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(6, 7, 9, 0.88) 0%,
+    rgba(6, 7, 9, 0.72) 55%,
+    rgba(6, 7, 9, 0.55) 100%
+  );
 }
 
 .ev-hero__inner {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -19,6 +50,9 @@
   max-width: 58rem;
 }
 
+.ev-hero__accent {
+  color: var(--c-accent-on-dark);
+}
 .ev-hero__badge {
   display: inline-flex;
   align-items: center;
@@ -203,4 +237,28 @@
   top: 0;
   color: var(--c-accent-on-dark);
   font-weight: 700;
+}
+
+.ev-banner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-items: stretch;
+}
+
+@media (min-width: 60rem) {
+  .ev-banner {
+    grid-template-columns: 0.45fr 0.55fr;
+  }
+}
+
+.ev-banner__img {
+  width: 100%;
+  height: 100%;
+  max-height: 24rem;
+  object-fit: cover;
+  object-position: center 28%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--c-border-hair);
+  display: block;
 }

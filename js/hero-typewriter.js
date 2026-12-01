@@ -1,25 +1,25 @@
 // Smith Visuals — Hero-Hintergrundtext: zwei unabhaengige, statische
 // Ecken (oben rechts / unten links) tippen jeweils ihre eigene Phrasen-
-// Liste ein -- abgestimmt auf die zwei Schwerpunkte Bildung & Events.
+// Liste ein -- abgestimmt auf Unternehmen, Events & Bildung.
 
 (function () {
-  var targetA = document.getElementById('hero-bg-type-a'); // oben rechts: Bildung & Akademien
-  var targetB = document.getElementById('hero-bg-type-b'); // unten links: Events & Unternehmen
+  var targetA = document.getElementById('hero-bg-type-a'); // oben rechts: Unternehmen & Serie
+  var targetB = document.getElementById('hero-bg-type-b'); // unten links: Events & Bildung
   if (!targetA || !targetB) return;
 
   var phrasesA = [
-    'Imagefilme für Schulen & Akademien.',
-    'Mehr Bewerber für Ihre Ausbildung.',
-    'Tag der offenen Tür steht bevor.',
-    'Talking-Head-Videos & Testimonials.',
-    'Flugschulen & Berufskollegs in NRW.'
+    'Ein Drehtag. Content für Monate.',
+    '40 Kurzvideos aus 8 Stunden Dreh.',
+    '28 Kurzvideos aus 4 Stunden Dreh.',
+    'Dreh mit Live-Regiemonitor.',
+    'Social-Media-Content in Serie.'
   ];
 
   var phrasesB = [
     'Aftermovies für Events & Messen.',
-    '28 Kurzvideos aus 4 Stunden Dreh.',
+    'Imagefilme für Unternehmen & Bildung.',
     'Teaser schon am nächsten Tag.',
-    'Dreh mit Live-Regiemonitor.'
+    'Klar geplant, entspannt gedreht.'
   ];
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -96,3 +96,36 @@
   color: var(--c-text-dim);
   line-height: var(--lh-body);
 }
+
+.ablauf__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  width: 100%;
+  align-items: stretch;
+}
+
+@media (min-width: 72rem) {
+  .ablauf__layout {
+    grid-template-columns: 1fr 0.42fr;
+    gap: var(--space-6);
+  }
+  .ablauf__layout .ablauf__steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.ablauf__media {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--c-border-hair);
+  min-height: 22rem;
+}
+
+.ablauf__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 35% 65%;
+  display: block;
+}

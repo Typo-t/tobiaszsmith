@@ -1,66 +1,84 @@
 /* =========================================================
-   Smith Visuals — Die Chance (Section 4, Zweispaltig)
+   Smith Visuals — Die Chance (Section 5: Vollbreites Band mit Foto W10)
    ========================================================= */
 
 .chance {
-  background: var(--c-light);
-  color: var(--c-text-dark);
+  position: relative;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
   padding-block: var(--space-8);
+  background: var(--c-bg);
+  color: var(--c-white);
+  overflow: hidden;
+}
+
+.chance__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.chance__bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  display: block;
+}
+
+.chance__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(6, 7, 9, 0.88) 0%,
+    rgba(6, 7, 9, 0.72) 55%,
+    rgba(6, 7, 9, 0.45) 100%
+  );
 }
 
 .chance__inner {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-6);
+  position: relative;
+  z-index: 1;
+  width: 100%;
 }
 
-@media (min-width: 56rem) {
-  .chance__inner {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-7);
-  }
-}
-
-.chance__col {
+.chance__content {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-4);
-  padding: var(--space-card-pad);
-  background: var(--c-white);
-  border: 1px solid var(--c-border-light);
-  border-top: 4px solid var(--c-accent);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
+  max-width: 44rem;
 }
 
-.chance__eyebrow {
-  color: var(--c-accent);
+.chance__bar {
+  display: block;
+  width: 3.5rem;
+  height: 4px;
+  background: var(--c-accent);
 }
 
 .chance__headline {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 1.5rem + 2vw, 3.25rem);
-  line-height: 1.05;
+  font-size: clamp(2.5rem, 2rem + 2.8vw, 4.5rem);
+  line-height: 1.02;
   letter-spacing: var(--ls-display);
   text-transform: uppercase;
-  color: var(--c-text-dark);
+  color: var(--c-white);
+}
+
+.chance__headline-accent {
+  color: var(--c-accent-on-dark);
 }
 
 .chance__text {
   font-size: var(--fs-body-lg);
   line-height: var(--lh-body);
-  color: var(--c-text-dim-on-light);
-  flex: 1;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 38rem;
 }
 
-.chance__col .btn--ghost {
-  color: var(--c-text-dark);
-  border-color: var(--c-border);
-}
-
-.chance__col .btn--ghost:hover,
-.chance__col .btn--ghost:focus-visible {
-  border-color: var(--c-accent);
-  color: var(--c-accent);
+.chance__actions {
+  margin-top: var(--space-2);
 }
